@@ -45,18 +45,18 @@ export function HeroShowcase() {
   return (
     <div className="relative w-full">
       {/* HERO CONTENT GRID: Aligned to Bottom (items-end) with pb-0 */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-end gap-6 lg:gap-8 min-h-[440px] sm:min-h-[480px] lg:min-h-[520px] xl:min-h-[560px] pt-1 sm:pt-2 pb-0">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-end gap-3 sm:gap-6 lg:gap-8 min-h-[440px] sm:min-h-[480px] lg:min-h-[520px] xl:min-h-[560px] pt-3 sm:pt-2 pb-0">
         {/* KOLOM KIRI: Headings, Subtitle & Single Focused CTA */}
-        <div className="flex flex-col justify-center text-center lg:text-left items-center lg:items-start max-w-2xl mx-auto lg:mx-0 self-center pb-6 sm:pb-10 lg:pb-12 pt-0 w-full">
+        <div className="flex flex-col justify-center text-center lg:text-left items-center lg:items-start max-w-2xl mx-auto lg:mx-0 self-center pb-2 sm:pb-10 lg:pb-12 pt-2 sm:pt-0 w-full">
           {/* Main Title: 3 baris seimbang ("Tingkatkan Skala / Bisnis Anda dengan / Solusi Digital Cerdas").
-              Di bawah lg setiap baris tidak boleh patah; ukuran huruf mengikuti lebar layar (vw) agar memenuhi layar mobile.
+              Di bawah lg setiap baris tidak boleh patah; ukuran huruf mengikuti lebar layar (vw) agar proporsional di mobile.
               Animasi huruf memakai CSS (animateOn="load") supaya mulai saat halaman tampil, tanpa menunggu JavaScript. */}
           <SplitText
             as="h1"
             animateOn="load"
             className={`font-[family-name:var(--font-plus-jakarta),sans-serif] ${
-              // Baris terpanjang versi EN lebih panjang, jadi skalanya sedikit lebih kecil agar sama-sama memenuhi layar.
-              lang === "en" ? "text-[clamp(1.5rem,9vw,3.25rem)]" : "text-[clamp(1.5rem,9.6vw,3.4rem)]"
+              // Baris terpanjang versi EN lebih panjang, jadi skalanya sedikit lebih kecil agar tetap seimbang di mobile.
+              lang === "en" ? "text-[clamp(1.375rem,8vw,2.75rem)]" : "text-[clamp(1.4rem,8.5vw,2.9rem)]"
             } lg:text-[48px] xl:text-[54px] font-bold tracking-[-0.03em] text-slate-900 leading-[1.15] text-center lg:text-left`}
             lineClassName="whitespace-nowrap lg:whitespace-normal"
             segments={[
@@ -68,21 +68,21 @@ export function HeroShowcase() {
 
           {/* Subtitle Description (animasi CSS, tidak menunggu JavaScript) */}
           <p
-            className="hero-fade-up mt-4 sm:mt-6 text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-xl text-center lg:text-left mx-auto lg:mx-0"
+            className="hero-fade-up mt-3 sm:mt-6 text-[13px] sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-xl text-center lg:text-left mx-auto lg:mx-0"
             style={{ animationDelay: "0.35s" }}
           >
             {subtitle}
           </p>
 
-          {/* CTA: selebar layar di mobile, ukuran biasa mulai sm */}
+          {/* CTA: panjang (selebar kontainer) dan sedikit tebal di mobile, ukuran normal mulai sm */}
           <div
-            className="hero-fade-up mt-6 sm:mt-8 flex items-center justify-center lg:justify-start w-full"
+            className="hero-fade-up mt-4 sm:mt-8 flex items-center justify-center lg:justify-start w-full"
             style={{ animationDelay: "0.5s" }}
           >
             <Magnet padding={36} magnetStrength={4} className="w-full sm:w-auto">
               <Link
                 href={`/${lang}/solusi`}
-                className="group flex w-full sm:inline-flex sm:w-auto items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#45a02e] via-[#4db734] to-[#388e22] hover:from-[#388e22] hover:to-[#2e741b] text-white px-6 sm:px-8 py-2.5 sm:py-4 text-sm sm:text-base font-bold shadow-[0_6px_20px_rgba(69,160,46,0.28)] hover:shadow-[0_8px_26px_rgba(69,160,46,0.38)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer text-center"
+                className="group flex w-full sm:inline-flex sm:w-auto items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-gradient-to-r from-[#45a02e] via-[#4db734] to-[#388e22] hover:from-[#388e22] hover:to-[#2e741b] text-white px-6 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-base font-bold shadow-[0_6px_20px_rgba(69,160,46,0.28)] hover:shadow-[0_8px_26px_rgba(69,160,46,0.38)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer text-center"
               >
                 <span>{ctaPrimary}</span>
                 <ArrowRight className="size-4 sm:size-4.5 transition-transform duration-300 group-hover:translate-x-1" />

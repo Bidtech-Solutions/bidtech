@@ -37,7 +37,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="landing-panel relative overflow-hidden bg-white text-slate-950 pt-4 sm:pt-6 lg:pt-8 pb-0"
+      className="landing-panel relative overflow-hidden bg-white text-slate-950 pt-10 sm:pt-6 lg:pt-8 pb-0"
       id="hero"
     >
       {/* Background Gelombang Hijau, Garis Kontur & Pencahayaan Halus sesuai Desain */}

@@ -53,6 +53,9 @@ export function isNavItemActive(href: string, pathname: string | null, activeSec
 
   if (hashIndex !== -1) {
     const hash = href.slice(hashIndex + 1);
+    if (hash === "services" && pathname && /\/layanan(\/|$)/.test(pathname)) {
+      return true;
+    }
     return isHomePath(pathname) && activeSection === hash;
   }
 

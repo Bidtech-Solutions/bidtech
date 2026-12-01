@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/templates", destination: "/template-website", permanent: true },
+      { source: "/layanan/e-commerce", destination: "/id/layanan/ecommerce", permanent: true },
+      { source: "/id/layanan/e-commerce", destination: "/id/layanan/ecommerce", permanent: true },
+      { source: "/en/layanan/e-commerce", destination: "/en/layanan/ecommerce", permanent: true },
     ];
   },
   async rewrites() {

@@ -196,12 +196,29 @@ html.cv-off .cv-auto {
   animation: hero-float 4s ease-in-out infinite;
 }
 
+/* Animasi pesawat kertas CTA: melayang diagonal mengikuti arah terbang (compositor GPU) */
+@keyframes cta-plane-fly {
+  0%,
+  100% {
+    transform: translate3d(-4px, 5px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(7px, -7px, 0) rotate(1.8deg);
+  }
+}
+
+.cta-plane-float {
+  animation: cta-plane-fly 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .split-char,
   .hero-fade-up,
   .hero-orb,
   .hero-twinkle,
-  .hero-float {
+  .hero-float,
+  .cta-plane-float {
     animation: none;
   }
 }

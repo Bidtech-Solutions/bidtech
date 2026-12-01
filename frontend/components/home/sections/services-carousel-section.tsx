@@ -9,10 +9,10 @@ import { SplitText, Magnet, SpotlightCard } from "@/components/react-bits";
 import { SOLUTIONS_DATA, type SolutionItem } from "@/lib/data/solutions-carousel";
 import { useLanguage } from "@/lib/i18n";
 
-const N = SOLUTIONS_DATA.length; // 4
-const SET_COUNT = 9; // 9 set kartu (36 item) sebagai buffer infinite loop luas dari segala arah
-const CENTER_SET = 4; // Set tengah (indeks 16..19)
-const START_INDEX = CENTER_SET * N; // 16: Mulai di set tengah
+const N = SOLUTIONS_DATA.length; // 6 layanan aktif
+const SET_COUNT = 5; // 5 set kartu (30 DOM item): buffer luas kiri-kanan sekaligus hemat DOM & decode gambar
+const CENTER_SET = 2; // Set tengah (indeks 12..17)
+const START_INDEX = CENTER_SET * N; // Mulai di item pertama set tengah
 const TRANSITION_DURATION = 400; // ms
 
 const EXTENDED_ITEMS: (SolutionItem & { uniqueKey: string; itemIndex: number })[] = Array.from(
@@ -30,7 +30,6 @@ export function ServicesCarouselSection() {
   const isEn = lang === "en";
   const [currentIndex, setCurrentIndex] = useState(START_INDEX);
   const [isTransitioning, setIsTransitioning] = useState(true);
-  const [, setActiveCardId] = useState<string>("erp");
 
   const isMoving = useRef(false);
   const safetyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -49,23 +48,16 @@ export function ServicesCarouselSection() {
   // Hitung indeks solusi aktif dalam siklus berulang (0 .. N-1)
   const realIndex = ((currentIndex % N) + N) % N;
 
-  // Sinkronisasi activeCardId dengan kartu tengah
-  useEffect(() => {
-    if (SOLUTIONS_DATA[realIndex]) {
-      setActiveCardId(SOLUTIONS_DATA[realIndex].id);
-    }
-  }, [realIndex]);
-
-  // Normalisasi posisi: jika currentIndex keluar dari batas aman Set 4 (16..19),
-  // lakukan teleportasi diam-diam (transition: none) kembali ke indeks ekuivalen di Set 4.
+  // Normalisasi posisi: jika currentIndex keluar dari batas aman set tengah,
+  // lakukan teleportasi diam-diam (transition: none) kembali ke indeks ekuivalen di set tengah.
   const checkAndNormalizePosition = useCallback((targetIndex: number) => {
     if (safetyTimer.current) {
       clearTimeout(safetyTimer.current);
       safetyTimer.current = null;
     }
 
-    const minCenterIndex = CENTER_SET * N; // 16
-    const maxCenterIndex = (CENTER_SET + 1) * N - 1; // 19
+    const minCenterIndex = CENTER_SET * N;
+    const maxCenterIndex = (CENTER_SET + 1) * N - 1;
 
     if (targetIndex < minCenterIndex || targetIndex > maxCenterIndex) {
       const normalized = ((targetIndex % N) + N) % N + minCenterIndex;
@@ -305,13 +297,15 @@ export function ServicesCarouselSection() {
                     className={`group relative flex flex-col justify-between h-full min-h-[440px] sm:min-h-[460px] lg:min-h-[470px] rounded-[24px] sm:rounded-[28px] bg-white p-6 sm:p-7 lg:p-8 transition-all duration-300 ease-out cursor-pointer ${cardStateClass}`}
                   >
                     {/* Top: Ilustrasi bersih di atas latar putih murni */}
-                    <div className="relative flex items-center justify-center h-40 sm:h-44 mb-3 overflow-visible">
+                    <div className="relative flex items-center justify-center h-36 sm:h-40 mb-3 overflow-visible">
                       <Image
                         src={item.imageSrc}
                         alt={item.title}
-                        width={240}
-                        height={180}
-                        className="relative h-36 sm:h-40 w-auto max-w-[85%] object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.06)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 select-none"
+                        width={200}
+                        height={160}
+                        loading="lazy"
+                        decoding="async"
+                        className="relative h-32 sm:h-36 w-auto max-w-[85%] object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.06)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 select-none"
                       />
                     </div>
 
@@ -333,7 +327,16 @@ export function ServicesCarouselSection() {
                     <div className="mt-5 pt-1 w-full">
                       <Magnet padding={16} magnetStrength={3} className="w-full">
                         <Link
-                          href={`/solusi#${item.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          href={
+                            item.slug === "erp" ||
+                            item.slug === "crm" ||
+                            item.slug === "ecommerce"
+                              ? `/${lang}/layanan/${item.slug}`
+                              : item.slug === "android"
+                              ? `/${lang}/layanan/mobile`
+                              : `/${lang}/solusi#${item.slug}`
+                          }
                           className={`inline-flex items-center justify-center gap-2 w-full min-h-10 rounded-full py-2.5 px-5 text-xs sm:text-sm font-bold transition-all duration-300 active:scale-[0.98] cursor-pointer ${
                             isCenterCard
                               ? "border-2 border-[#45a02e] text-[#45a02e] bg-white hover:bg-[#45a02e] hover:text-white"
@@ -353,7 +356,7 @@ export function ServicesCarouselSection() {
         </div>
       </div>
 
-      {/* 3. BOTTOM PAGINATION CONTROLS (← • • • • →) */}
+      {/* 3. BOTTOM PAGINATION CONTROLS (← • • • • • • →) */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8 flex items-center justify-center gap-4">
         {/* Arrow Left */}
         <button
@@ -365,7 +368,7 @@ export function ServicesCarouselSection() {
           <ChevronLeft className="size-4" />
         </button>
 
-        {/* Dots Indicator (Siklus 4 Solusi) */}
+        {/* Dots Indicator (Siklus 6 Solusi) */}
         <div className="flex items-center gap-1.5">
           {SOLUTIONS_DATA.map((item, idx) => (
             <button

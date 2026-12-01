@@ -5,6 +5,7 @@ import { ServicesCarouselSection } from "@/components/home/sections/services-car
 import { FeaturedSolutionsSection } from "@/components/home/sections/featured-solutions-section";
 import { MitraSection } from "@/components/home/sections/mitra-section";
 import { ContactSection } from "@/components/home/sections/contact-section";
+import { OperationalCtaSection } from "@/components/home/sections/operational-cta-section";
 
 export function HomeView() {
   return (
@@ -14,7 +15,7 @@ export function HomeView() {
       <FeaturedSolutionsSection />
       <MitraSection />
       <ContactSection />
+      <OperationalCtaSection />
     </main>
   );
 }
-

@@ -128,19 +128,24 @@ export function SiteFooter() {
             </h4>
             <ul className="space-y-3 sm:space-y-3.5 text-xs sm:text-sm font-medium text-slate-600">
               <li>
-                <SmartNavLink href="#services" className="transition-colors hover:text-[#45a02e]">
+                <Link href={`/${lang}/layanan/crm`} className="transition-colors hover:text-[#45a02e]">
                   {isEn ? "CRM Solutions" : "Solusi CRM"}
-                </SmartNavLink>
+                </Link>
               </li>
               <li>
-                <SmartNavLink href="#services" className="transition-colors hover:text-[#45a02e]">
+                <Link href={`/${lang}/layanan/mobile`} className="transition-colors hover:text-[#45a02e]">
                   {isEn ? "Mobile Apps" : "Aplikasi Mobile"}
-                </SmartNavLink>
+                </Link>
               </li>
               <li>
-                <SmartNavLink href="#services" className="transition-colors hover:text-[#45a02e]">
+                <Link href={`/${lang}/layanan/erp`} className="transition-colors hover:text-[#45a02e]">
                   {isEn ? "ERP Solutions" : "Solusi ERP"}
-                </SmartNavLink>
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/layanan/ecommerce`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "E-Commerce" : "E-Commerce"}
+                </Link>
               </li>
               <li>
                 <SmartNavLink href="#services" className="transition-colors hover:text-[#45a02e]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 
 interface SpotlightCardProps {
   children: ReactNode;
@@ -16,30 +16,35 @@ export function SpotlightCard({
   style,
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+  const glowRef = useRef<HTMLDivElement>(null);
 
+  // Perbarui koordinat spotlight langsung lewat CSS variable agar tidak memicu re-render React saat hover.
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current) return;
+    if (!divRef.current || !glowRef.current) return;
     const rect = divRef.current.getBoundingClientRect();
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    glowRef.current.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+    glowRef.current.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+  };
+
+  const setGlowOpacity = (value: string) => {
+    if (glowRef.current) glowRef.current.style.opacity = value;
   };
 
   return (
     <div
       ref={divRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => setOpacity(0)}
+      onMouseEnter={() => setGlowOpacity("1")}
+      onMouseLeave={() => setGlowOpacity("0")}
       className={`relative overflow-hidden ${className}`}
       style={style}
     >
       <div
+        ref={glowRef}
         aria-hidden
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out z-0"
+        className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 ease-out"
         style={{
-          opacity,
-          background: `radial-gradient(480px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 45%)`,
+          background: `radial-gradient(480px circle at var(--spot-x, 0px) var(--spot-y, 0px), ${spotlightColor}, transparent 45%)`,
         }}
       />
       <div className="relative z-10 flex flex-col justify-between h-full w-full">
@@ -48,4 +53,3 @@ export function SpotlightCard({
     </div>
   );
 }
-

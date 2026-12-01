@@ -21,6 +21,28 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
     imageSrc: "/images/services/erp.webp",
   },
   {
+    id: "crm",
+    title: "CRM Development",
+    titleEn: "CRM Development",
+    description:
+      "Kelola prospek, interaksi pelanggan, pipeline penjualan, dan retensi klien secara terpusat untuk meningkatkan konversi bisnis secara konsisten.",
+    descriptionEn:
+      "Manage leads, customer interactions, sales pipelines, and client retention in one centralized platform to drive consistent conversions.",
+    slug: "crm",
+    imageSrc: "/images/services/crm.webp",
+  },
+  {
+    id: "lms",
+    title: "LMS Development",
+    titleEn: "LMS Development",
+    description:
+      "Bangun platform pembelajaran digital interaktif untuk institusi pendidikan maupun pelatihan korporasi lengkap dengan materi, kuis, sertifikat, dan analitik.",
+    descriptionEn:
+      "Build interactive digital learning platforms for schools, campuses, and corporate training complete with courses, quizzes, certificates, and analytics.",
+    slug: "lms",
+    imageSrc: "/images/services/lms.webp",
+  },
+  {
     id: "android",
     title: "Aplikasi Android",
     titleEn: "Android Application",

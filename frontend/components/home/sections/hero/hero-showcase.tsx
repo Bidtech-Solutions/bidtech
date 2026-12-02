@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Star, Zap } from "lucide-react";
+import { ArrowRight, Award, FolderCheck } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Magnet, SplitText, TiltedCard } from "@/components/react-bits";
 import { useLanguage } from "@/lib/i18n";
@@ -36,10 +36,10 @@ export function HeroShowcase() {
   const ctaPrimary = heroCopy.ctaSolutions || "Jelajahi Solusi";
 
   const floatingBadges = heroCopy.floatingBadges || {
-    badge1Title: "High-Performance Arch",
-    badge1Sub: "Next.js & Cloud-Native",
-    badge2Title: "50+ Klien Terpercaya",
-    badge2Sub: "Kepuasan 99%+",
+    badge1Title: "5+ Tahun Pengalaman",
+    badge1Sub: "Berkarya Sejak 2021",
+    badge2Title: "9+ Proyek Teruji",
+    badge2Sub: "Web, Android & iOS",
   };
 
   return (
@@ -109,7 +109,7 @@ export function HeroShowcase() {
               style={{ "--float-y": "-7px" } as CSSProperties}
             >
               <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#edf8eb] text-[#45a02e]">
-                <Zap className="size-4" />
+                <Award className="size-4" />
               </div>
               <div className="text-left">
                 <div className="text-[11px] font-bold text-slate-900 leading-tight">
@@ -127,7 +127,7 @@ export function HeroShowcase() {
               style={{ "--float-y": "7px", animationDuration: "4.5s", animationDelay: "1s" } as CSSProperties}
             >
               <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                <Star className="size-4 fill-amber-500" />
+                <FolderCheck className="size-4" />
               </div>
               <div className="text-left">
                 <div className="text-[11px] font-bold text-slate-900 leading-tight">

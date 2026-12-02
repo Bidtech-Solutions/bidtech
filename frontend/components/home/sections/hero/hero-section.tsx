@@ -2,6 +2,7 @@
 
 import { LogoLoop, type LogoLoopItem } from "@/components/react-bits";
 import { useLanguage } from "@/lib/i18n";
+import { HeroBrandStrip } from "./hero-brand-strip";
 import { HeroShowcase } from "./hero-showcase";
 import { HeroWaves } from "./hero-waves";
 
@@ -54,6 +55,9 @@ export function HeroSection() {
           <LogoLoop logos={HERO_PARTNER_LOGOS} speedSeconds={24} />
         </div>
       </div>
+
+      {/* Bottom Hero Brand Credibility Strip (Sejak 2021 • 5+ Tahun) */}
+      <HeroBrandStrip />
     </section>
   );
 }

@@ -1,39 +1,73 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { Reveal } from "@/components/animations/reveal";
-import { SplitText } from "@/components/react-bits";
-import { FEATURED_SOLUTIONS_DATA } from "@/lib/data/featured-solutions";
-import { SOLUTIONS_DATA } from "@/lib/data/solutions-carousel";
 import { useLanguage } from "@/lib/i18n";
-import {
-  BentoExperienceIcon,
-  BentoInHouseIcon,
-  BentoScalableIcon,
-  BentoSolutionsIcon,
-} from "./hero-bento-illustrations";
 
 const FOUNDING_YEAR = 2021;
 const CURRENT_YEAR = 2026;
 const EXPERIENCE_YEARS = CURRENT_YEAR - FOUNDING_YEAR;
-const BENTO_EASE = [0.22, 1, 0.36, 1] as const;
-const BENTO_VIEWPORT = { once: true, amount: 0.18 } as const;
+const SECTION_EASE = [0.22, 1, 0.36, 1] as const;
+const SECTION_VIEWPORT = { once: true, amount: 0.18 } as const;
 
-interface AnimatedNumberProps {
-  from?: number;
+const OFFICE_PHOTOS = [
+  {
+    src: "/images/hd/brand/bidtech-real-office.webp",
+    gridClass: "col-span-6",
+    objectClass: "object-center",
+    captionId: "Suasana Kantor & Tim Developer BidTech",
+    captionEn: "BidTech Office & Engineering Team",
+    altId: "Suasana kantor BidTech dengan tim developer bekerja",
+    altEn: "BidTech office atmosphere with engineering team at work",
+  },
+  {
+    src: "/images/hd/brand/bidtech-real-office-2.webp",
+    gridClass: "col-span-6",
+    objectClass: "object-center",
+    captionId: "Ruang Operasional & Tim Kreatif BidTech",
+    captionEn: "BidTech Operations & Creative Workspace",
+    altId: "Ruang operasional dan tim BidTech sedang bekerja di kantor",
+    altEn: "BidTech operations and team working at the office",
+  },
+  {
+    src: "/images/hd/brand/bidtech-real-semestapro.webp",
+    gridClass: "col-span-4",
+    objectClass: "object-[50%_58%]",
+    captionId: "Serah Terima & Demo Klien SemestaPro",
+    captionEn: "Client Handover & Demo — SemestaPro",
+    altId: "Tim BidTech saat serah terima proyek bersama klien SemestaPro",
+    altEn: "BidTech team during project handover with SemestaPro client",
+  },
+  {
+    src: "/images/hd/brand/bidtech-real-mou-ibn.webp",
+    gridClass: "col-span-4",
+    objectClass: "object-[50%_48%]",
+    captionId: "Kerja Sama Indobaru Nasional",
+    captionEn: "Partnership with Indobaru Nasional",
+    altId: "Penandatanganan kerja sama BidTech bersama Institut Teknologi & Bisnis Indobaru Nasional",
+    altEn: "BidTech partnership signing with Indobaru Nasional Institute",
+  },
+  {
+    src: "/images/hd/brand/bidtech-real-meeting.webp",
+    gridClass: "col-span-4",
+    objectClass: "object-center",
+    captionId: "Diskusi & Review Proyek Klien",
+    captionEn: "Client Project Review Session",
+    altId: "Sesi diskusi dan review proyek tim BidTech bersama klien",
+    altEn: "BidTech team project review meeting with client",
+  },
+] as const;
+
+type AnimatedNumberProps = {
   to: number;
   duration?: number;
   active: boolean;
-}
+};
 
-function AnimatedNumber({
-  from = 0,
-  to,
-  duration = 1000,
-  active,
-}: AnimatedNumberProps) {
+function AnimatedNumber({ to, duration = 950, active }: AnimatedNumberProps) {
   const [value, setValue] = useState(to);
   const hasAnimated = useRef(false);
 
@@ -41,31 +75,31 @@ function AnimatedNumber({
     if (!active || hasAnimated.current) return;
     hasAnimated.current = true;
 
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
     const startTime = performance.now();
 
     const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
+      const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(from + (to - from) * eased));
-
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
+      setValue(Math.round(to * eased));
+      if (progress < 1) rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [active, duration, from, to]);
+  }, [active, duration, to]);
 
   return <span className="tabular-nums">{value}</span>;
 }
+
+type StatItem = {
+  id: string;
+  value: number;
+  suffix: string;
+  label: string;
+};
 
 export function HeroBrandStrip() {
   const { lang } = useLanguage();
@@ -74,6 +108,7 @@ export function HeroBrandStrip() {
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -86,310 +121,271 @@ export function HeroBrandStrip() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const projectCount = FEATURED_SOLUTIONS_DATA.length;
-  const serviceCount = SOLUTIONS_DATA.length;
-
-  const bullets = isEn
-    ? [
-        `Operating consistently and reliably since ${FOUNDING_YEAR}`,
-        "Clean, secure code with full IP ownership",
-        "Dedicated technical support & ongoing maintenance",
-      ]
-    : [
-        `Beroperasi konsisten dan terpercaya sejak ${FOUNDING_YEAR}`,
-        "Kode rapi, aman, & hak cipta penuh milik Anda",
-        "Pendampingan teknis dan maintenance berkelanjutan",
-      ];
-
-  const subMetrics = [
+  const stats: StatItem[] = [
     {
       id: "years",
-      count: EXPERIENCE_YEARS,
+      value: EXPERIENCE_YEARS,
       suffix: "+",
-      unit: isEn ? "Years" : "Tahun",
-      caption: isEn ? `Building since ${FOUNDING_YEAR}` : `Berkarya sejak ${FOUNDING_YEAR}`,
-      duration: 950,
+      label: isEn ? "Years of Experience" : "Tahun Pengalaman",
     },
     {
-      id: "projects",
-      count: projectCount,
-      suffix: "+",
-      unit: isEn ? "Projects" : "Proyek",
-      caption: isEn ? "Live active implementations" : "Implementasi aktif & live",
-      duration: 1100,
-    },
-    {
-      id: "services",
-      count: serviceCount,
+      id: "offices",
+      value: 2,
       suffix: "",
-      unit: isEn ? "Services" : "Layanan",
-      caption: "ERP, CRM, Mobile & Web",
-      duration: 900,
+      label: isEn ? "Offices · Jakarta & Batam" : "Kantor · Jakarta & Batam",
+    },
+    {
+      id: "turnkey",
+      value: 100,
+      suffix: "%",
+      label: isEn ? "Turnkey, Ready to Use" : "Terima Beres, Tinggal Pakai",
+    },
+    {
+      id: "support",
+      value: 24,
+      suffix: "/7",
+      label: isEn ? "Support · 99.9% Uptime" : "Support · Uptime 99.9%",
     },
   ];
+
+  const sectionLabel = isEn
+    ? `Over ${EXPERIENCE_YEARS} Years Building Business Digital Solutions`
+    : `Lebih dari ${EXPERIENCE_YEARS} Tahun Membangun Solusi Digital Bisnis`;
 
   return (
     <div
       ref={sectionRef}
-      aria-label={
-        isEn
-          ? `Over ${EXPERIENCE_YEARS} Years Engineering Business Digital Solutions`
-          : `Lebih dari ${EXPERIENCE_YEARS} Tahun Membangun Solusi Digital Bisnis`
-      }
-      className="relative z-20 overflow-hidden border-b border-slate-200/80 bg-white py-10 sm:py-12 lg:py-16"
+      aria-label={sectionLabel}
+      className="relative z-20 overflow-hidden border-b-[1.5px] border-[#0f172a] bg-[#fafaf8] py-14 sm:py-18 lg:py-22"
     >
-      {/* Subtle curved decorative lines matching BidTech clean light aesthetic */}
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1200 720"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M-60 155 C240 120, 480 235, 760 280 C980 315, 1120 380, 1260 440"
-          stroke="#49ad00"
-          strokeOpacity="0.11"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M-80 620 C220 560, 460 520, 740 560 C970 592, 1120 545, 1270 495"
-          stroke="#49ad00"
-          strokeOpacity="0.10"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M-40 675 C140 645, 290 670, 420 715"
-          stroke="#49ad00"
-          strokeOpacity="0.18"
-          strokeWidth="1.5"
-          strokeDasharray="5 5"
-        />
-      </svg>
-
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Section Header */}
-        <div className="mx-auto max-w-2xl text-center mb-8 sm:mb-10">
-          <SplitText
-            as="h2"
-            className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-[-0.025em] text-slate-900 leading-[1.2]"
-            segments={
-              isEn
-                ? [
-                    { text: "Over" },
-                    {
-                      text: `${EXPERIENCE_YEARS} Years Engineering`,
-                      className:
-                        "bg-gradient-to-r from-[#45a02e] via-[#49ad00] to-[#2e851b] bg-clip-text text-transparent",
-                    },
-                    { text: "Business Digital Solutions" },
-                  ]
-                : [
-                    { text: "Lebih dari" },
-                    {
-                      text: `${EXPERIENCE_YEARS} Tahun Membangun`,
-                      className:
-                        "bg-gradient-to-r from-[#45a02e] via-[#49ad00] to-[#2e851b] bg-clip-text text-transparent",
-                    },
-                    { text: "Solusi Digital Bisnis" },
-                  ]
-            }
-          />
-          <Reveal y={12} delay={100}>
-            <p className="mt-3 text-xs sm:text-sm lg:text-[15px] text-slate-500 leading-relaxed max-w-xl mx-auto">
-              {isEn
-                ? `Since ${FOUNDING_YEAR}, BidTech has helped companies build clean, secure, and scalable systems for real operational growth.`
-                : `Sejak ${FOUNDING_YEAR}, BidTech membantu perusahaan merancang sistem yang rapi, aman, dan siap mendukung pertumbuhan operasional.`}
-            </p>
-          </Reveal>
-        </div>
-
-        {/* ROW 1: Asymmetric 12-Col Bento (col-span-5 + col-span-7) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          {/* CARD 1: Primary Brand Green Gradient Card — Slide from Left */}
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] items-center gap-10 lg:gap-12 xl:gap-16">
+          {/* KOLOM KIRI */}
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -56, scale: 0.98 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={BENTO_VIEWPORT}
-            transition={{ duration: 0.7, delay: 0.05, ease: BENTO_EASE }}
-            className="lg:col-span-5 h-full"
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={SECTION_VIEWPORT}
+            transition={{ duration: 0.55, ease: SECTION_EASE }}
+            className="flex flex-col items-start text-left max-w-[460px]"
           >
-            <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-br from-[#49ad00] via-[#3a9216] to-[#1d5e19] p-6 sm:p-7 text-white shadow-[0_14px_36px_rgba(46,133,27,0.26)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(46,133,27,0.32)]">
-              {/* Subtle inner geometric arc */}
-              <svg
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                viewBox="0 0 420 380"
-                fill="none"
+            <div className="mb-4 inline-flex items-center gap-2.5">
+              <span
                 aria-hidden="true"
+                className="inline-block size-2.5 shrink-0 border-[1.5px] border-[#0f172a] bg-[#45a02e] shadow-[2px_2px_0_#0f172a]"
+              />
+              <span className="font-[family-name:var(--font-inter),sans-serif] text-[11px] font-bold uppercase tracking-[0.1em] text-[#475569]">
+                {isEn ? "BidTech Track Record" : "Rekam Jejak BidTech"}
+              </span>
+            </div>
+
+            <h2 className="font-[family-name:var(--font-inter),sans-serif] text-[30px] sm:text-[36px] xl:text-[42px] font-bold leading-[1.14] tracking-[-0.028em] text-[#0f172a]">
+              {isEn ? (
+                <>
+                  Over <span className="text-[#45a02e]">{EXPERIENCE_YEARS} Years</span>
+                  <span className="block">Building Business</span>
+                  <span className="block">Digital Solutions</span>
+                </>
+              ) : (
+                <>
+                  Lebih dari <span className="text-[#45a02e]">{EXPERIENCE_YEARS} Tahun</span>
+                  <span className="block">Membangun Solusi</span>
+                  <span className="block">Digital Bisnis</span>
+                </>
+              )}
+            </h2>
+
+            <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.68] text-[#475569]">
+              {isEn
+                ? `Operating since ${FOUNDING_YEAR} with official offices in Jakarta & Batam, we deliver turnkey web platforms, mobile apps, and business systems—fully managed so your team simply uses them.`
+                : `Beroperasi sejak ${FOUNDING_YEAR} dengan kantor resmi di Jakarta & Batam, kami menghadirkan website, aplikasi mobile, dan sistem bisnis terima beres—tanpa ribet teknis, tim Anda tinggal pakai.`}
+            </p>
+
+            <div className="mt-6 sm:mt-8">
+              <Link
+                href={`/${lang}/kontak`}
+                className="neo-btn group inline-flex items-center gap-2.5 rounded-full bg-white hover:bg-[#f2fbef] px-6 py-3 text-[14px] font-bold text-[#0f172a]"
               >
-                <circle
-                  cx="315"
-                  cy="95"
-                  r="165"
-                  stroke="#ffffff"
-                  strokeOpacity="0.16"
-                  strokeWidth="1.3"
-                  strokeDasharray="4 5"
+                <span>{isEn ? "Free Consultation" : "Konsultasi Gratis"}</span>
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
                 />
-                <circle cx="70" cy="340" r="120" fill="#a3e635" fillOpacity="0.12" />
-              </svg>
-
-              <div className="relative z-10">
-                <div className="flex items-start gap-3.5">
-                  <BentoExperienceIcon className="size-12 shrink-0 drop-shadow-[0_6px_14px_rgba(15,48,14,0.28)] transition-transform duration-300 group-hover:scale-105" />
-                  <h3 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-lg sm:text-[19px] font-bold leading-snug tracking-[-0.015em]">
-                    <AnimatedNumber to={EXPERIENCE_YEARS} duration={950} active={inView} />+{" "}
-                    {isEn
-                      ? "Years of Digital Engineering Experience"
-                      : "Tahun Pengalaman Rekayasa Digital"}
-                  </h3>
-                </div>
-
-                <p className="mt-3.5 text-xs sm:text-[13px] text-white/85 leading-relaxed">
-                  {isEn
-                    ? "More than just writing code, we make sure your business systems stay fast, reliable, and built for the long haul."
-                    : "Bukan sekadar membuat aplikasi, kami memastikan sistem bisnis Anda berjalan stabil untuk jangka panjang."}
-                </p>
-
-                <ul className="mt-4 space-y-2.5 text-xs sm:text-[13px] font-medium text-white/95">
-                  {bullets.map((point) => (
-                    <li key={point} className="flex items-center gap-2.5">
-                      <span className="flex size-4.5 shrink-0 items-center justify-center rounded-full bg-white/20">
-                        <Check className="size-3 text-white stroke-[3]" />
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="relative z-10 mt-5 pt-4 border-t border-white/20">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/70">
-                  {isEn ? "Added Value" : "Nilai Lebih"}
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-plus-jakarta),sans-serif] text-sm sm:text-[15px] font-bold text-white">
-                  {isEn
-                    ? "Proven, Secure, & Built to Scale"
-                    : "Teruji, Aman, & Siap Skalasi"}
-                </p>
-              </div>
+              </Link>
             </div>
           </motion.div>
 
-          {/* CARD 2: White Elevated Card + 3 Soft Metric Sub-Cards — Slide from Right */}
-          <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 56, scale: 0.98 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={BENTO_VIEWPORT}
-            transition={{ duration: 0.7, delay: 0.15, ease: BENTO_EASE }}
-            className="lg:col-span-7 h-full"
-          >
-            <div className="group flex h-full flex-col justify-between rounded-[22px] border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_8px_32px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#49ad00]/40 hover:shadow-[0_12px_36px_rgba(69,160,46,0.09)]">
-              <div>
-                <BentoSolutionsIcon className="size-12 transition-transform duration-300 group-hover:scale-105" />
+          {/* KOLOM KANAN: Kolase 4 foto asli BidTech interaktif (Opsi A: memanjang saat ditekan) + baris angka */}
+          <div className="relative flex w-full flex-col gap-5 sm:gap-6">
+            {/* Kolase 4 foto asli BidTech */}
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={SECTION_VIEWPORT}
+              transition={{ duration: 0.55, delay: 0.06, ease: SECTION_EASE }}
+              className={`relative grid gap-2.5 sm:gap-3.5 ${
+                expandedIndex !== null
+                  ? "grid-cols-4 grid-rows-[2.8fr_1fr] h-[410px] sm:h-[490px]"
+                  : "grid-cols-12 grid-rows-2 h-[330px] sm:h-[400px]"
+              }`}
+            >
+              {(expandedIndex !== null
+                ? [
+                    { photo: OFFICE_PHOTOS[expandedIndex], originalIndex: expandedIndex },
+                    ...OFFICE_PHOTOS.map((photo, originalIndex) => ({ photo, originalIndex })).filter(
+                      (item) => item.originalIndex !== expandedIndex,
+                    ),
+                  ]
+                : OFFICE_PHOTOS.map((photo, originalIndex) => ({ photo, originalIndex }))
+              ).map(({ photo, originalIndex }) => {
+                const isExpanded = expandedIndex === originalIndex;
+                const spanClass =
+                  expandedIndex !== null
+                    ? isExpanded
+                      ? "col-span-4"
+                      : ""
+                    : photo.gridClass;
 
-                <h3 className="mt-5 font-[family-name:var(--font-plus-jakarta),sans-serif] text-lg sm:text-[21px] font-bold tracking-[-0.02em] text-slate-900 leading-snug">
-                  {isEn
-                    ? "Real Track Record & Integrated Solutions"
-                    : "Rekam Jejak Nyata & Solusi Terintegrasi"}
-                </h3>
-                <p className="mt-2 text-xs sm:text-[13.5px] text-slate-500 leading-relaxed max-w-lg">
-                  {isEn
-                    ? "Engineered around your company's actual workflow so teams adopt it effortlessly and gain measurable efficiency."
-                    : "Dirancang mengikuti alur kerja perusahaan Anda agar cepat diadopsi tim dan berdampak langsung pada efisiensi."}
-                </p>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {subMetrics.map((metric, index) => (
-                  <motion.div
-                    key={metric.id}
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={BENTO_VIEWPORT}
-                    transition={{
-                      duration: 0.45,
-                      delay: 0.3 + index * 0.08,
-                      ease: BENTO_EASE,
-                    }}
-                    className="rounded-2xl border border-[#49ad00]/12 bg-[#f5faf3] p-4"
+                return (
+                  <motion.button
+                    key={photo.src}
+                    type="button"
+                    layout={!reduceMotion}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.34, ease: SECTION_EASE }
+                    }
+                    onClick={() =>
+                      setExpandedIndex((prev) =>
+                        prev === originalIndex ? null : originalIndex,
+                      )
+                    }
+                    aria-expanded={isExpanded}
+                    aria-label={
+                      isExpanded
+                        ? isEn
+                          ? `Collapse ${photo.altEn}`
+                          : `Perkecil ${photo.altId}`
+                        : isEn
+                          ? `Expand ${photo.altEn}`
+                          : `Perbesar ${photo.altId}`
+                    }
+                    className={`group relative overflow-hidden rounded-[16px] border-2 border-[#0f172a] shadow-[4px_5px_0_#0f172a] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45a02e] focus-visible:ring-offset-2 ${
+                      isExpanded ? "bg-[#0f172a]" : "bg-[#e8f5e4]"
+                    } ${spanClass}`}
                   >
-                    <p className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-base sm:text-lg font-extrabold tracking-[-0.02em] text-[#388e22]">
-                      <AnimatedNumber
-                        to={metric.count}
-                        duration={metric.duration}
-                        active={inView}
+                    {/* Latar blur halus saat expanded agar foto portrait maupun landscape tampil utuh 100% tanpa terpotong */}
+                    {isExpanded ? (
+                      <Image
+                        src={photo.src}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="(min-width: 1024px) 660px, 95vw"
+                        className="object-cover scale-110 blur-xl opacity-45 pointer-events-none select-none"
                       />
-                      {metric.suffix} {metric.unit}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500 leading-snug">
-                      {metric.caption}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
+                    ) : null}
 
-        {/* ROW 2: Balanced 2-Column Clean White Cards — Slide from Left & Right */}
-        <div className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-          {/* CARD 3: Bottom Left — Slide from Left */}
-          <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -56, scale: 0.98 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={BENTO_VIEWPORT}
-            transition={{ duration: 0.68, delay: 0.22, ease: BENTO_EASE }}
-            className="h-full"
-          >
-            <div className="group flex h-full items-start gap-4 rounded-[22px] border border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#49ad00]/40 hover:shadow-[0_12px_32px_rgba(69,160,46,0.08)]">
-              <BentoInHouseIcon className="size-12 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-              <div>
-                <h3 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
-                  {isEn
-                    ? "Built Directly by In-House Engineers"
-                    : "Dikerjakan Langsung Tim In-House"}
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-[13.5px] text-slate-500 leading-relaxed">
-                  {isEn
-                    ? "From business analysis and UI/UX design to engineering and launch, handled directly by our permanent team at BidTech Batam."
-                    : "Dari riset alur bisnis, desain UI/UX, pengembangan, hingga rilis ditangani langsung oleh tim engineer tetap di kantor BidTech Batam."}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* CARD 4: Bottom Right — Slide from Right */}
-          <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 56, scale: 0.98 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={BENTO_VIEWPORT}
-            transition={{ duration: 0.68, delay: 0.32, ease: BENTO_EASE }}
-            className="h-full"
-          >
-            <div className="group flex h-full items-start gap-4 rounded-[22px] border border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#49ad00]/40 hover:shadow-[0_12px_32px_rgba(69,160,46,0.08)]">
-              <BentoScalableIcon className="size-12 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-              <div>
-                <h3 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
-                  {isEn
-                    ? "Scalable Across Web, Android & iOS"
-                    : "Skalabel di Web, Android & iOS"}
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-[13.5px] text-slate-500 leading-relaxed">
-                  {isEn
-                    ? "Cloud-ready modular architecture flexible enough for new features, branches, or API integrations whenever your business scales."
-                    : "Arsitektur modular siap cloud yang fleksibel ditambah fitur, cabang baru, atau integrasi API kapan saja seiring pertumbuhan bisnis Anda."}
-                </p>
-              </div>
-            </div>
-          </motion.div>
+                    <Image
+                      src={photo.src}
+                      alt={isEn ? photo.altEn : photo.altId}
+                      fill
+                      sizes={
+                        isExpanded
+                          ? "(min-width: 1024px) 660px, 95vw"
+                          : "(min-width: 1024px) 380px, 55vw"
+                      }
+                      className={
+                        isExpanded
+                          ? "relative z-10 object-contain select-none"
+                          : `object-cover transition-transform duration-300 group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${photo.objectClass}`
+                      }
+                    />
+                    {isExpanded ? (
+                      <>
+                        <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#0f172a] bg-[#a3e635] px-2.5 py-1 text-[10.5px] font-bold text-[#0f172a] shadow-[2px_2px_0_#0f172a]">
+                          <span>{isEn ? "Close" : "Tutup"}</span>
+                          <X className="size-3 stroke-[2.6]" aria-hidden="true" />
+                        </span>
+                        <span className="absolute bottom-2.5 left-3 z-20 max-w-[calc(100%-1.5rem)] truncate rounded-full border-[1.5px] border-[#0f172a] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0f172a] shadow-[2px_2px_0_#0f172a]">
+                          {isEn ? photo.captionEn : photo.captionId}
+                        </span>
+                      </>
+                    ) : null}
+                  </motion.button>
+                );
+              })}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 48 48"
+                fill="none"
+                className="pointer-events-none absolute -right-3 -top-5 z-10 size-10 sm:-right-4 sm:size-12"
+              >
+                <path d="M25.5 5.5L29 16L39.5 11.5L34.5 21.5L45 25.5L34.5 29.5L39.5 39.5L29 35L25.5 45.5L21 35L10.5 39.5L15.5 29.5L5.5 25.5L15.5 21.5L10.5 11.5L21 16L25.5 5.5Z" fill="#0f172a" />
+                <path d="M23.5 3.5L27 14L37.5 9.5L32.5 19.5L43 23.5L32.5 27.5L37.5 37.5L27 33L23.5 43.5L19 33L8.5 37.5L13.5 27.5L3.5 23.5L13.5 19.5L8.5 9.5L19 14L23.5 3.5Z" fill="#facc15" stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 36 36"
+                fill="none"
+                className="pointer-events-none absolute -bottom-4 -left-3 z-10 size-8 sm:size-9"
+              >
+                <g transform="rotate(-14 18 18)">
+                  <rect x="8.5" y="8.5" width="21" height="21" rx="2" fill="#0f172a" />
+                  <rect x="6" y="6" width="21" height="21" rx="2" fill="#a3e635" stroke="#0f172a" strokeWidth="2" />
+                </g>
+              </svg>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 52 20"
+                fill="none"
+                className="pointer-events-none absolute -bottom-5 right-8 hidden h-auto w-12 text-[#0f172a] sm:block"
+              >
+                <path d="M3 14L13 5L24 15L36 5L49 14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 14 14"
+                fill="none"
+                className="pointer-events-none absolute -left-5 top-10 hidden size-3.5 text-[#94a3b8] sm:block"
+              >
+                <path d="M7 1V13M1 7H13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </motion.div>
+            {/* Baris angka */}
+            <motion.dl
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SECTION_VIEWPORT}
+              transition={{ duration: 0.55, delay: 0.22, ease: SECTION_EASE }}
+              className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4"
+            >
+              {stats.map((stat) => (
+                <div key={stat.id} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 inline-block h-9 w-1 shrink-0 rounded-full bg-[#45a02e]"
+                  />
+                  <div className="min-w-0">
+                    <dd className="font-[family-name:var(--font-inter),sans-serif] text-[28px] sm:text-[30px] font-bold leading-none tracking-[-0.02em] text-[#0f172a]">
+                      <AnimatedNumber to={stat.value} active={inView} />
+                      {stat.suffix}
+                    </dd>
+                    <dt className="mt-1.5 text-[11.5px] font-medium leading-snug text-[#64748b]">
+                      {stat.label}
+                    </dt>
+                  </div>
+                </div>
+              ))}
+            </motion.dl>
+          </div>
         </div>
       </div>
     </div>

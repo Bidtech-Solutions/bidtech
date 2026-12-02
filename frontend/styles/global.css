@@ -6,6 +6,10 @@
   --color-brand-primary: #5fc94a;
   --color-brand-primary-hover: #4cad3b;
   --color-brand-primary-dark: #173b25;
+  --color-brand-deco-green: #49ad00;
+  --color-brand-deco-ink: #0f172a;
+  --color-brand-deco-forest: #14532d;
+  --color-brand-deco-mint: #f2fbef;
   --color-brand-cta: #263f8f;
   --color-brand-cta-hover: #20377d;
   --color-brand-dark: #050505;
@@ -196,6 +200,55 @@ html.cv-off .cv-auto {
   animation: hero-float 4s ease-in-out infinite;
 }
 
+/* Animasi kotak sorotan H1 ("Skala" / "Business"): goyang lembut + kilau diagonal */
+@keyframes hero-badge-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes hero-badge-sheen {
+  0%,
+  62% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  92%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.hero-highlight-badge {
+  position: relative;
+  overflow: hidden;
+  animation: hero-badge-float 3.6s ease-in-out 0.35s infinite;
+  will-change: transform;
+}
+
+.hero-highlight-badge::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -35%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: hero-badge-sheen 4.6s cubic-bezier(0.22, 1, 0.36, 1) 1s infinite;
+}
+
 /* Animasi pesawat kertas CTA: melayang diagonal mengikuti arah terbang (compositor GPU) */
 @keyframes cta-plane-fly {
   0%,
@@ -218,6 +271,8 @@ html.cv-off .cv-auto {
   .hero-orb,
   .hero-twinkle,
   .hero-float,
+  .hero-highlight-badge,
+  .hero-highlight-badge::after,
   .cta-plane-float {
     animation: none;
   }
@@ -287,4 +342,61 @@ html.cv-off .cv-auto {
 .animate-pulse-soft {
   animation: pulse-soft 3s ease-in-out infinite;
 }
+
+/* Clean Neo-Brutalism (Deco Style) Design System Utilities — FigCraft V2 */
+.neo-card {
+  border: 2px solid #0f172a;
+  box-shadow: 4px 5px 0px #14532d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.neo-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 7px 0px #14532d;
+}
+
+.neo-card-ink {
+  border: 2px solid #0f172a;
+  box-shadow: 4px 5px 0px #0f172a;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-card-ink:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 7px 0px #0f172a;
+}
+
+.neo-btn {
+  border: 2px solid #0f172a;
+  box-shadow: 3px 4px 0px #0f172a;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.neo-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 5.5px 0px #0f172a;
+}
+
+.neo-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 2px 0px #0f172a;
+}
+
+.neo-blueprint-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 83, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 83, 45, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.neo-dots-bg {
+  background-image: radial-gradient(rgba(20, 83, 45, 0.12) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
 

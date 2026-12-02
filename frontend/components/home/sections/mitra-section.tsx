@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Reveal } from "@/components/animations/reveal";
+import { SectionHeadingAccent } from "@/components/home/components/section-heading-accent";
 import { SplitText } from "@/components/react-bits";
 import { useLanguage } from "@/lib/i18n";
 
@@ -80,21 +81,22 @@ export function MitraSection() {
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <SplitText
             as="h2"
-            className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-[-0.025em] text-slate-900 leading-tight"
+            className="font-[family-name:var(--font-inter),sans-serif] text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-[-0.025em] text-[#0f172a] leading-tight"
             segments={
               isEn
                 ? [
                     { text: "Clients Who" },
-                    { text: "Trust Us", className: "bg-gradient-to-r from-[#45a02e] via-[#5fc94a] to-[#22c55e] bg-clip-text text-transparent" },
+                    { text: "Trust Us", className: "text-[#45a02e]" },
                   ]
                 : [
                     { text: "Klien yang" },
-                    { text: "Mempercayai Kami", className: "bg-gradient-to-r from-[#45a02e] via-[#5fc94a] to-[#22c55e] bg-clip-text text-transparent" },
+                    { text: "Mempercayai Kami", className: "text-[#45a02e]" },
                   ]
             }
           />
+          <SectionHeadingAccent className="mt-3.5" />
           <Reveal y={14} delay={100}>
-            <p className="mt-3.5 text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            <p className="mt-4 text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-2xl mx-auto">
               {isEn
                 ? "Now it's your turn to grow your business with BidTech. Let's build the best digital solution for your business!"
                 : "Kini giliran bisnis Anda berkembang bersama BidTech. Yuk, wujudkan solusi digital terbaik untuk bisnis Anda!"}

@@ -5,9 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
+import { SectionHeadingAccent } from "@/components/home/components/section-heading-accent";
 import { SplitText, Magnet, SpotlightCard } from "@/components/react-bits";
 import { SOLUTIONS_DATA, type SolutionItem } from "@/lib/data/solutions-carousel";
 import { useLanguage } from "@/lib/i18n";
+import { ServicesCarouselOrnaments } from "./services-carousel-ornaments";
 
 const N = SOLUTIONS_DATA.length; // 6 layanan aktif
 const SET_COUNT = 5; // 5 set kartu (30 DOM item): buffer luas kiri-kanan sekaligus hemat DOM & decode gambar
@@ -149,83 +151,30 @@ export function ServicesCarouselSection() {
   return (
     <section
       id="services"
-      className="landing-panel cv-auto relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/20 to-white py-16 sm:py-20 lg:py-24"
+      className="landing-panel cv-auto relative overflow-hidden bg-[#fafaf8] py-16 sm:py-20 lg:py-24"
     >
-      {/* Ambient background wavy lines matching design screenshot */}
-      <svg
-        viewBox="0 0 1440 600"
-        fill="none"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none"
-      >
-        <defs>
-          <linearGradient id="servicesWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#84cc16" stopOpacity="0.35" />
-            <stop offset="40%" stopColor="#45a02e" stopOpacity="0.65" />
-            <stop offset="70%" stopColor="#5fc94a" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#84cc16" stopOpacity="0.30" />
-          </linearGradient>
-          <linearGradient id="servicesWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#84cc16" stopOpacity="0.25" />
-            <stop offset="45%" stopColor="#3ea023" stopOpacity="0.55" />
-            <stop offset="75%" stopColor="#65d44f" stopOpacity="0.60" />
-            <stop offset="100%" stopColor="#84cc16" stopOpacity="0.25" />
-          </linearGradient>
-          <linearGradient id="servicesWaveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#84cc16" stopOpacity="0.30" />
-            <stop offset="40%" stopColor="#45a02e" stopOpacity="0.60" />
-            <stop offset="75%" stopColor="#5fc94a" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#84cc16" stopOpacity="0.25" />
-          </linearGradient>
-        </defs>
-
-        {/* Top Dashed Wave (Melengkung di belakang judul) */}
-        <path
-          d="M -40 75 C 220 85, 440 45, 720 115 C 1000 185, 1260 75, 1480 95"
-          stroke="url(#servicesWaveGrad1)"
-          strokeWidth="1.15"
-          strokeDasharray="6 8"
-          strokeLinecap="round"
-        />
-
-        {/* Top Solid Wave */}
-        <path
-          d="M -40 135 C 240 145, 460 105, 740 175 C 1020 245, 1280 135, 1480 155"
-          stroke="url(#servicesWaveGrad2)"
-          strokeWidth="1.0"
-          strokeLinecap="round"
-        />
-
-        {/* Bottom Dashed Wave (Melengkung di bawah kartu) */}
-        <path
-          d="M -40 515 C 240 505, 520 555, 800 495 C 1080 435, 1300 515, 1480 485"
-          stroke="url(#servicesWaveGrad3)"
-          strokeWidth="1.1"
-          strokeDasharray="6 8"
-          strokeLinecap="round"
-        />
-      </svg>
-
+      <ServicesCarouselOrnaments />
       {/* 1. SECTION HEADER (Centered Title & Subtitle in max-w-7xl) */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-6 sm:mb-8 lg:mb-10">
         <SplitText
           as="h2"
-          className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-bold tracking-[-0.025em] text-slate-900 leading-tight"
+          className="font-[family-name:var(--font-inter),sans-serif] text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-bold tracking-[-0.025em] text-slate-900 leading-tight"
           segments={
             isEn
               ? [
                   { text: "What Would You Like to" },
-                  { text: "Build Today?", className: "bg-gradient-to-r from-[#45a02e] via-[#5fc94a] to-[#22c55e] bg-clip-text text-transparent" },
+                  { text: "Build Today?", className: "text-[#45a02e]" },
                 ]
               : [
                   { text: "Apa yang Ingin" },
-                  { text: "Anda Bangun", className: "bg-gradient-to-r from-[#45a02e] via-[#5fc94a] to-[#22c55e] bg-clip-text text-transparent" },
+                  { text: "Anda Bangun", className: "text-[#45a02e]" },
                   { text: "Hari Ini?" },
                 ]
           }
         />
+        <SectionHeadingAccent className="mt-3.5" />
         <Reveal y={12} delay={100}>
-          <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto">
+          <p className="mt-3.5 text-xs sm:text-sm lg:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto">
             {isEn
               ? "We provide comprehensive technology solutions designed to accelerate your digital business growth."
               : "Kami memberikan solusi teknologi komprehensif yang dirancang untuk mempercepat pertumbuhan bisnis digital Anda."}
@@ -242,23 +191,23 @@ export function ServicesCarouselSection() {
       >
         {/* Left Blur & Hard Fade Overlay (sesuai layer Figma: 'Left & Right Blur Overlay Gradients: mask-group') */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24 sm:w-40 md:w-56 lg:w-72 xl:w-80 backdrop-blur-md"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-12 sm:w-20 md:w-28 lg:w-40 xl:w-52 backdrop-blur-md"
           style={{
             WebkitMaskImage: "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 100%)",
             maskImage: "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 100%)",
           }}
         />
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24 sm:w-40 md:w-56 lg:w-72 xl:w-80 bg-gradient-to-r from-white via-white/85 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-12 sm:w-20 md:w-28 lg:w-40 xl:w-52 bg-gradient-to-r from-[#fafaf8] via-[#fafaf8]/85 to-transparent" />
 
         {/* Right Blur & Hard Fade Overlay (sesuai layer Figma: 'Left & Right Blur Overlay Gradients: mask-group') */}
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24 sm:w-40 md:w-56 lg:w-72 xl:w-80 backdrop-blur-md"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-12 sm:w-20 md:w-28 lg:w-40 xl:w-52 backdrop-blur-md"
           style={{
             WebkitMaskImage: "linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 100%)",
             maskImage: "linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 100%)",
           }}
         />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24 sm:w-40 md:w-56 lg:w-72 xl:w-80 bg-gradient-to-l from-white via-white/85 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-12 sm:w-20 md:w-28 lg:w-40 xl:w-52 bg-gradient-to-l from-[#fafaf8] via-[#fafaf8]/85 to-transparent" />
 
         {/* SLIDER VIEWPORT (Kartu Tengah Selalu Tepat di Center Sumbu Layar, Kiri-Kanan Mengalir Mulus Tanpa Batas) */}
         <div className="w-full py-4 sm:py-6">
@@ -279,8 +228,8 @@ export function ServicesCarouselSection() {
               const isCenterCard = index === currentIndex;
 
               const cardStateClass = isCenterCard
-                ? "scale-100 z-20 border-2 border-[#45a02e] shadow-[0_12px_36px_rgba(69,160,46,0.18)] opacity-100"
-                : "scale-[0.93] z-10 border border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.04)] opacity-70 hover:opacity-95 hover:scale-[0.96] transition-all duration-300";
+                ? "scale-100 z-20 border-2 border-[#0f172a] shadow-[5px_6px_0px_#0f172a] opacity-100"
+                : "scale-[0.94] z-10 border-2 border-[#0f172a] shadow-[4px_5px_0px_#0f172a] opacity-100 hover:scale-[0.96] transition-all duration-300";
 
               return (
                 <div
@@ -305,15 +254,15 @@ export function ServicesCarouselSection() {
                         height={160}
                         loading="lazy"
                         decoding="async"
-                        className="relative h-32 sm:h-36 w-auto max-w-[85%] object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.06)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 select-none"
+                        className={`relative h-32 sm:h-36 w-auto max-w-[85%] object-contain ${item.id === "hris" ? "rounded-[18px] border-2 border-[#0f172a]/10" : ""} drop-shadow-[0_8px_18px_rgba(15,23,42,0.06)] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 select-none`}
                       />
                     </div>
 
                     {/* Middle: Judul & Deskripsi */}
                     <div className="flex-1 text-left flex flex-col justify-start">
                       <h3
-                        className={`font-[family-name:var(--font-plus-jakarta),sans-serif] text-lg sm:text-[20px] font-bold tracking-tight mb-2 transition-colors duration-300 ${
-                          isCenterCard ? "text-[#45a02e]" : "text-slate-900 group-hover:text-[#45a02e]"
+                        className={`font-[family-name:var(--font-inter),sans-serif] text-lg sm:text-[20px] font-bold tracking-tight mb-2 transition-colors duration-300 ${
+                          "text-[#0f172a]"
                         }`}
                       >
                         {isEn ? item.titleEn : item.title}
@@ -329,18 +278,14 @@ export function ServicesCarouselSection() {
                         <Link
                           onClick={(e) => e.stopPropagation()}
                           href={
-                            item.slug === "erp" ||
-                            item.slug === "crm" ||
-                            item.slug === "ecommerce"
-                              ? `/${lang}/layanan/${item.slug}`
-                              : item.slug === "android"
+                            item.slug === "android"
                               ? `/${lang}/layanan/mobile`
-                              : `/${lang}/solusi#${item.slug}`
+                              : `/${lang}/layanan/${item.slug}`
                           }
                           className={`inline-flex items-center justify-center gap-2 w-full min-h-10 rounded-full py-2.5 px-5 text-xs sm:text-sm font-bold transition-all duration-300 active:scale-[0.98] cursor-pointer ${
                             isCenterCard
-                              ? "border-2 border-[#45a02e] text-[#45a02e] bg-white hover:bg-[#45a02e] hover:text-white"
-                              : "bg-[#45a02e] hover:bg-[#388e22] text-white shadow-[0_4px_16px_rgba(69,160,46,0.25)]"
+                              ? "neo-btn bg-[#49ad00] hover:bg-[#3f9800] text-white"
+                              : "border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_3px_0_#0f172a] hover:bg-[#f2fbef]"
                           }`}
                         >
                           <span>{isEn ? "View Solution" : "Lihat Layanan"}</span>
@@ -363,7 +308,7 @@ export function ServicesCarouselSection() {
           type="button"
           onClick={prevSlide}
           aria-label="Sebelumnya"
-          className="flex items-center justify-center size-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 transition active:scale-90 cursor-pointer shadow-xs"
+          className="flex items-center justify-center size-10 rounded-full border-2 border-[#0f172a] bg-white text-[#0f172a] hover:bg-[#f2fbef] transition active:scale-90 cursor-pointer"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -382,8 +327,8 @@ export function ServicesCarouselSection() {
               <span
                 className={`block transition-all duration-300 rounded-full ${
                   realIndex === idx
-                    ? "w-6 h-2 bg-[#45a02e]"
-                    : "w-2 h-2 bg-slate-200 group-hover/dot:bg-slate-300"
+                    ? "w-6 h-2.5 bg-[#45a02e] border-[1.5px] border-[#0f172a]"
+                    : "size-2.5 border-[1.5px] border-[#0f172a] bg-white group-hover/dot:bg-[#f2fbef]"
                 }`}
               />
             </button>
@@ -395,10 +340,21 @@ export function ServicesCarouselSection() {
           type="button"
           onClick={nextSlide}
           aria-label="Berikutnya"
-          className="flex items-center justify-center size-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 transition active:scale-90 cursor-pointer shadow-xs"
+          className="flex items-center justify-center size-10 rounded-full border-2 border-[#0f172a] bg-white text-[#0f172a] hover:bg-[#f2fbef] transition active:scale-90 cursor-pointer"
         >
           <ChevronRight className="size-4" />
         </button>
+      </div>
+
+      {/* Link to Full 7-Service Catalog */}
+      <div className="relative z-10 mt-6 flex justify-center">
+        <Link
+          href={`/${lang}/layanan`}
+          className="inline-flex items-center gap-2 rounded-full border-2 border-[#0f172a] bg-white px-5 py-2 text-xs sm:text-sm font-extrabold text-[#0f172a] shadow-[3px_3px_0px_#0f172a] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#f2fbef]"
+        >
+          <span>{isEn ? "View All 7 Services" : "Lihat Semua 7 Layanan"}</span>
+          <ArrowRight className="size-4 text-[#49ad00]" />
+        </Link>
       </div>
     </section>
   );

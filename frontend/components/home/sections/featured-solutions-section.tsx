@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
-import { SplitText } from "@/components/react-bits";
+import { SectionHeadingAccent } from "@/components/home/components/section-heading-accent";
 import { SolutionCard } from "@/components/home/components/solution-card";
+import { SplitText } from "@/components/react-bits";
 import { FEATURED_SOLUTIONS_DATA } from "@/lib/data/featured-solutions";
 import { useLanguage } from "@/lib/i18n";
 
@@ -20,36 +21,33 @@ export function FeaturedSolutionsSection() {
   return (
     <section
       id="featured-solutions"
-      className="landing-panel cv-auto relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-slate-50/70 to-emerald-50/30"
+      className="landing-panel cv-auto relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-white border-y border-slate-200/80"
     >
-      {/* Ambient background glows */}
-      <div className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-gradient-to-br from-[#45a02e]/10 to-transparent blur-3xl -z-10" />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 size-96 rounded-full bg-gradient-to-tr from-[#a3e635]/12 to-transparent blur-3xl -z-10" />
-
       {/* Anchor alias so existing #portfolio links scroll here seamlessly */}
       <span id="portfolio" className="absolute -top-24 left-0 pointer-events-none" aria-hidden />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* 1. SECTION HEADER with BidTech Green Mix & React Bits SplitText */}
+        {/* 1. SECTION HEADER */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 lg:mb-16">
           <SplitText
             as="h2"
-            className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-[-0.025em] text-slate-900 leading-tight"
+            className="font-[family-name:var(--font-inter),sans-serif] text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-[-0.025em] text-[#0f172a] leading-tight"
             segments={
               isEn
                 ? [
                     { text: "Our Featured" },
-                    { text: "Engineered Solutions", className: "bg-gradient-to-r from-[#45a02e] via-[#5fc94a] to-[#22c55e] bg-clip-text text-transparent" },
+                    { text: "Engineered Solutions", className: "text-[#45a02e]" },
                   ]
                 : [
                     { text: "Produk & Solusi" },
-                    { text: "Unggulan Rekayasa", className: "bg-gradient-to-r from-[#45a02e] via-[#5fc94a] to-[#22c55e] bg-clip-text text-transparent" },
+                    { text: "Unggulan Rekayasa", className: "text-[#45a02e]" },
                     { text: "Kami" },
                   ]
             }
           />
+          <SectionHeadingAccent className="mt-3.5" />
           <Reveal y={14} delay={120}>
-            <p className="mt-3.5 text-xs sm:text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+            <p className="mt-4 text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto">
               {isEn
                 ? "Precision-designed, engineered to the highest code standards, and proven to deliver real business impact."
                 : "Dirancang presisi, direkayasa dengan standar kode tertinggi, dan terbukti menghasilkan dampak bisnis nyata."}
@@ -58,7 +56,7 @@ export function FeaturedSolutionsSection() {
         </div>
 
         {/* 2. GRID KARTU PRODUK UNGGULAN (maks. 9 di web, 3 di mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
           {visibleSolutions.map((item, index) => (
             <Reveal
               key={item.id}
@@ -77,10 +75,10 @@ export function FeaturedSolutionsSection() {
           <div className="mt-10 sm:mt-12 flex justify-center">
             <Link
               href={`/${lang}/solusi`}
-              className="group inline-flex items-center gap-2 rounded-full border border-[#45a02e]/40 bg-white px-6 py-3 text-sm font-semibold text-[#45a02e] shadow-[0_2px_10px_rgba(69,160,46,0.08)] transition-all duration-300 hover:border-[#45a02e] hover:bg-[#45a02e] hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border-2 border-[#0f172a] bg-white px-6 py-3 text-sm font-bold text-[#0f172a] shadow-[3px_3px_0_#0f172a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f2fbef]"
             >
               <span>{isEn ? "See Other Solutions" : "Lihat Solusi Lainnya"}</span>
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+              <ArrowRight className="size-4 text-[#45a02e] transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </Reveal>

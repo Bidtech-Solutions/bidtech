@@ -46,7 +46,7 @@ export function SiteFooter() {
   const isEn = lang === "en";
 
   return (
-    <footer className="relative bg-slate-50 text-slate-900 border-t border-slate-200/80 pt-12 pb-8 sm:pt-16 sm:pb-10">
+    <footer className="relative bg-white text-slate-900 border-t-2 border-[#0f172a] pt-12 pb-8 sm:pt-16 sm:pb-10">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 z-10">
         {/* Main 4-Column Grid: Brand Info & 3 Navigation Columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 pb-10 sm:pb-12">
@@ -63,10 +63,10 @@ export function SiteFooter() {
               />
             </Link>
 
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
               {isEn
-                ? "A software house company headquartered in Batam City, serving mobile, web, and desktop application development for business needs: CRM, ERP, POS, E-Commerce, etc."
-                : "Perusahaan software house berkantor pusat di Kota Batam melayani pengembangan aplikasi mobile, web, desktop untuk kebutuhan bisnis: CRM, ERP, POS, E-Commerce, dll."}
+                ? "A software house headquartered in Batam City with an office in Jakarta, engineering custom web, mobile, and business systems since 2021."
+                : "Perusahaan software house berkantor pusat di Kota Batam & kantor di Jakarta, melayani pengembangan aplikasi mobile, web, ERP, CRM, E-Commerce, LMS & HRIS sejak 2021."}
             </p>
 
             {/* Social / Contact Action Buttons */}
@@ -80,7 +80,7 @@ export function SiteFooter() {
                     aria-label={social.label}
                     target={social.href.startsWith("http") ? "_blank" : undefined}
                     rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="flex size-10 items-center justify-center rounded-2xl border border-slate-200/90 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#45a02e]/50 hover:bg-[#f0f9ea]/60 hover:text-[#45a02e] cursor-pointer"
+                    className="flex size-10 items-center justify-center rounded-xl border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_3px_0px_#14532d] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#f2fbef] hover:text-[#388e22] hover:shadow-[3px_4px_0px_#14532d] cursor-pointer"
                   >
                     <Icon className="size-4" />
                   </a>
@@ -94,42 +94,62 @@ export function SiteFooter() {
 
           {/* Column 2: Jelajahi / Explore */}
           <div className="md:col-span-2 lg:col-span-2 text-left">
-            <h4 className="text-sm sm:text-base font-bold text-slate-900 mb-4 sm:mb-5">
+            <h4 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-sm sm:text-base font-extrabold text-[#0f172a] mb-4 sm:mb-5">
               {isEn ? "Explore" : "Jelajahi"}
             </h4>
             <ul className="space-y-3 sm:space-y-3.5 text-xs sm:text-sm font-medium text-slate-600">
               <li>
-                <SmartNavLink href="#hero" className="transition-colors hover:text-[#45a02e]">
+                <Link href={`/${lang}`} className="transition-colors hover:text-[#45a02e]">
                   {isEn ? "Home" : "Beranda"}
-                </SmartNavLink>
+                </Link>
               </li>
               <li>
-                <SmartNavLink href="#services" className="transition-colors hover:text-[#45a02e]">
+                <Link href={`/${lang}/layanan`} className="transition-colors hover:text-[#45a02e]">
                   {isEn ? "Services" : "Layanan"}
-                </SmartNavLink>
+                </Link>
               </li>
               <li>
-                <SmartNavLink href="#featured-solutions" className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "Portfolio" : "Portofolio"}
-                </SmartNavLink>
+                <Link href={`/${lang}/solusi`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "Solutions" : "Solusi"}
+                </Link>
               </li>
               <li>
-                <SmartNavLink href="#contact" className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "About Us" : "Tentang Kami"}
-                </SmartNavLink>
+                <Link href={`/${lang}/kontak`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "Contact" : "Kontak"}
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Layanan Kami / Our Services */}
-          <div className="md:col-span-2 lg:col-span-2 text-left">
-            <h4 className="text-sm sm:text-base font-bold text-slate-900 mb-4 sm:mb-5">
+          {/* Column 3: Layanan Kami / Our Services (All 7 Services) */}
+          <div className="md:col-span-2 lg:col-span-3 text-left">
+            <h4 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-sm sm:text-base font-extrabold text-[#0f172a] mb-4 sm:mb-5">
               {isEn ? "Our Services" : "Layanan Kami"}
             </h4>
-            <ul className="space-y-3 sm:space-y-3.5 text-xs sm:text-sm font-medium text-slate-600">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm font-medium text-slate-600">
               <li>
                 <Link href={`/${lang}/layanan/crm`} className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "CRM Solutions" : "Solusi CRM"}
+                  {isEn ? "CRM System" : "Sistem CRM"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/layanan/hris`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "Attendance & HRIS" : "Absensi & HRIS"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/layanan/erp`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "ERP System" : "Sistem ERP"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/layanan/ecommerce`} className="transition-colors hover:text-[#45a02e]">
+                  E-Commerce
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/layanan/lms`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "LMS Platform" : "Platform LMS"}
                 </Link>
               </li>
               <li>
@@ -137,49 +157,47 @@ export function SiteFooter() {
                   {isEn ? "Mobile Apps" : "Aplikasi Mobile"}
                 </Link>
               </li>
-              <li>
-                <Link href={`/${lang}/layanan/erp`} className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "ERP Solutions" : "Solusi ERP"}
+              <li className="lg:col-span-2">
+                <Link href={`/${lang}/layanan/custom`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "Custom Software" : "Custom Software"}
                 </Link>
-              </li>
-              <li>
-                <Link href={`/${lang}/layanan/ecommerce`} className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "E-Commerce" : "E-Commerce"}
-                </Link>
-              </li>
-              <li>
-                <SmartNavLink href="#services" className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "Custom Software" : "Software Kustom"}
-                </SmartNavLink>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Bantuan / Help & Support */}
-          <div className="md:col-span-3 lg:col-span-3 text-left">
-            <h4 className="text-sm sm:text-base font-bold text-slate-900 mb-4 sm:mb-5">
+          <div className="md:col-span-3 lg:col-span-2 text-left">
+            <h4 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-sm sm:text-base font-extrabold text-[#0f172a] mb-4 sm:mb-5">
               {isEn ? "Help & Support" : "Bantuan"}
             </h4>
             <ul className="space-y-3 sm:space-y-3.5 text-xs sm:text-sm font-medium text-slate-600">
               <li>
-                <SmartNavLink href="#contact" className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "Help Center" : "Pusat Bantuan"}
+                <Link href={`/${lang}/kontak`} className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "Free Consultation" : "Konsultasi Gratis"}
+                </Link>
+              </li>
+              <li>
+                <SmartNavLink href="#cara-kerja" className="transition-colors hover:text-[#45a02e]">
+                  {isEn ? "How We Work" : "Cara Kerja"}
                 </SmartNavLink>
               </li>
               <li>
-                <SmartNavLink href="#contact" className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "Terms & Conditions" : "Syarat & Ketentuan"}
-                </SmartNavLink>
+                <a
+                  href="https://wa.me/628217601455"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#45a02e]"
+                >
+                  WhatsApp Support
+                </a>
               </li>
               <li>
-                <SmartNavLink href="#contact" className="transition-colors hover:text-[#45a02e]">
-                  {isEn ? "Contact Us" : "Hubungi Kami"}
-                </SmartNavLink>
-              </li>
-              <li>
-                <SmartNavLink href="#contact" className="transition-colors hover:text-[#45a02e]">
-                  FAQ
-                </SmartNavLink>
+                <a
+                  href="mailto:cs@bidtech.co.id"
+                  className="transition-colors hover:text-[#45a02e]"
+                >
+                  cs@bidtech.co.id
+                </a>
               </li>
             </ul>
           </div>

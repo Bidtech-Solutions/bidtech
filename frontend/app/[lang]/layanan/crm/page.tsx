@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { CrmDetailView } from "@/components/layanan/crm/crm-detail-view";
-import { CRM_DETAIL_COPY } from "@/lib/data/crm-detail";
-import type { Lang } from "@/lib/i18n";
+import { ServiceDetailV2View } from "@/components/layanan/service-detail-v2-view";
+import { SERVICE_DETAILS_V2 } from "@/lib/data/service-details-v2";
 
-function toLang(value: string): Lang {
+function toLang(value: string): "id" | "en" {
   return value === "en" ? "en" : "id";
 }
 
@@ -17,11 +16,10 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const lang = toLang((await params).lang);
-  const copy = CRM_DETAIL_COPY[lang];
-
+  const spec = SERVICE_DETAILS_V2.crm;
   return {
-    title: copy.metaTitle,
-    description: copy.metaDescription,
+    title: spec.metaTitle[lang],
+    description: spec.metaDescription[lang],
     alternates: {
       canonical: `/${lang}/layanan/crm`,
       languages: {
@@ -32,11 +30,6 @@ export async function generateMetadata({
   };
 }
 
-export default async function CrmDetailPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
-  const lang = toLang((await params).lang);
-  return <CrmDetailView initialLang={lang} />;
+export default async function CrmDetailPage() {
+  return <ServiceDetailV2View slug="crm" />;
 }

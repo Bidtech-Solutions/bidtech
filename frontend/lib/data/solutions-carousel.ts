@@ -1,4 +1,4 @@
-export interface SolutionItem {
+﻿export interface SolutionItem {
   id: string;
   title: string;
   titleEn: string;
@@ -30,6 +30,17 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Manage leads, customer interactions, sales pipelines, and client retention in one centralized platform to drive consistent conversions.",
     slug: "crm",
     imageSrc: "/images/services/crm.webp",
+  },
+  {
+    id: "hris",
+    title: "Absensi & HRIS",
+    titleEn: "Attendance & HRIS",
+    description:
+      "Pantau kehadiran tim kantor maupun lapangan secara real-time dengan absensi GPS/selfie, jadwal shift, izin cuti, dan rekap telat otomatis.",
+    descriptionEn:
+      "Track office and field attendance in real-time with GPS selfie check-ins, shift schedules, leave approvals, and instant attendance recaps.",
+    slug: "hris",
+    imageSrc: "/images/v2/hris-hero.webp",
   },
   {
     id: "lms",
@@ -73,6 +84,6 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
     descriptionEn:
       "Engineer tailored software solutions and custom dashboards built with precision for your exact workflows and enterprise scale.",
     slug: "custom",
-    imageSrc: "/images/services/custom-software.webp",
+    imageSrc: "/images/services/custom-software-v2.webp",
   },
 ];

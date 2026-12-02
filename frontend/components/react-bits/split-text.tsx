@@ -12,6 +12,8 @@ export interface SplitTextSegment {
   text: string;
   /** Class untuk setiap huruf di segmen ini, mis. gradient hijau. */
   className?: string;
+  /** Wrapper box opsional di sekeliling satu segmen utuh, mis. badge Neo-Brutalism. */
+  boxClassName?: string;
   /** Mulai baris baru (block) sebelum segmen ini. */
   newLine?: boolean;
 }
@@ -79,25 +81,19 @@ export function SplitText({
   const fullText = lines.map((line) => line.map((s) => s.text.trim()).join(" ")).join(" ");
   let charIndex = 0;
 
-  const renderLine = (line: SplitTextSegment[]) => {
-    const words = line.flatMap((segment) =>
-      segment.text
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((word) => ({ word, className: segment.className })),
-    );
+  const renderSegmentWords = (segment: SplitTextSegment, segKey: number) => {
+    const words = segment.text.trim().split(/\s+/).filter(Boolean);
 
-    return words.map((item, wordIndex) => (
-      <Fragment key={`${item.word}-${wordIndex}`}>
+    const renderedWords = words.map((word, wordIndex) => (
+      <Fragment key={`${segKey}-${word}-${wordIndex}`}>
         <span className="inline-block whitespace-nowrap">
-          {Array.from(item.word).map((char, i) => {
+          {Array.from(word).map((char, i) => {
             const custom = { delay: delay + charIndex++ * charDelay, duration };
             if (cssMode) {
               return (
                 <span
                   key={`${char}-${i}`}
-                  className={`split-char inline-block ${item.className ?? ""}`}
+                  className={`split-char inline-block ${segment.className ?? ""}`}
                   style={{ animationDelay: `${custom.delay}s`, animationDuration: `${duration}s` }}
                 >
                   {char}
@@ -109,7 +105,7 @@ export function SplitText({
                 key={`${char}-${i}`}
                 custom={custom}
                 variants={CHAR_VARIANTS}
-                className={`inline-block ${item.className ?? ""}`}
+                className={`inline-block ${segment.className ?? ""}`}
               >
                 {char}
               </motion.span>
@@ -117,6 +113,20 @@ export function SplitText({
           })}
         </span>
         {wordIndex < words.length - 1 ? " " : null}
+      </Fragment>
+    ));
+
+    if (segment.boxClassName) {
+      return <span className={segment.boxClassName}>{renderedWords}</span>;
+    }
+    return renderedWords;
+  };
+
+  const renderLine = (line: SplitTextSegment[]) => {
+    return line.map((segment, segIndex) => (
+      <Fragment key={`${segment.text}-${segIndex}`}>
+        {renderSegmentWords(segment, segIndex)}
+        {segIndex < line.length - 1 ? " " : null}
       </Fragment>
     ));
   };

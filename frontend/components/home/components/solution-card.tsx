@@ -22,37 +22,37 @@ function AppleIcon({ className = "size-4" }: { className?: string }) {
   );
 }
 
-interface SolutionCardProps {
+type SolutionCardProps = {
   item: FeaturedSolutionItem;
   isEn: boolean;
   priority?: boolean;
-}
+};
 
 export function SolutionCard({ item, isEn, priority = false }: SolutionCardProps) {
   const isExternal = item.href?.startsWith("http") ?? false;
 
   return (
     <SpotlightCard
-      spotlightColor="rgba(69, 160, 46, 0.14)"
-      className="group flex flex-col justify-between h-full rounded-[24px] sm:rounded-[28px] border border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50/60 hover:border-[#45a02e]/60 transition-all duration-300 overflow-hidden"
+      spotlightColor="rgba(69, 160, 46, 0.08)"
+      className="group flex flex-col justify-between h-full rounded-[18px] sm:rounded-[20px] border-[1.5px] border-[#0f172a] bg-white shadow-[3px_4px_0_#0f172a] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_6px_0_#0f172a] motion-reduce:transition-none motion-reduce:hover:translate-y-0 overflow-hidden"
     >
-      {/* Top: Full-Bleed Showcase Mockup Banner (placeholder bila gambar belum ada) */}
-      <div className="relative w-full h-56 sm:h-64 lg:h-72 overflow-hidden bg-slate-900/5">
+      {/* Top: Full-Bleed Showcase Mockup Banner */}
+      <div className="relative w-full h-56 sm:h-64 lg:h-68 overflow-hidden border-b-[1.5px] border-[#0f172a]/15 bg-slate-50">
         {item.imageSrc ? (
           <Image
             src={item.imageSrc}
             alt={item.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top select-none transition-transform duration-500 ease-out group-hover:scale-104"
+            className="object-cover object-top select-none transition-transform duration-500 ease-out group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             priority={priority}
           />
         ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#edf8eb] via-white to-emerald-50 text-[#45a02e]">
-            <span className="flex size-14 items-center justify-center rounded-2xl border border-[#45a02e]/20 bg-white shadow-[0_6px_20px_rgba(69,160,46,0.12)]">
+          <div className="flex size-full flex-col items-center justify-center gap-3 bg-[#f2fbef] text-[#45a02e]">
+            <span className="flex size-14 items-center justify-center rounded-xl border-[1.5px] border-[#0f172a] bg-white shadow-[2px_3px_0_#0f172a]">
               <ImageIcon className="size-6" />
             </span>
-            <span className="text-xs font-semibold tracking-wide text-[#3d8f28]">
+            <span className="text-xs font-bold tracking-wide text-[#14532d]">
               {isEn ? "Preview coming soon" : "Tampilan segera hadir"}
             </span>
           </div>
@@ -60,19 +60,19 @@ export function SolutionCard({ item, isEn, priority = false }: SolutionCardProps
       </div>
 
       {/* Middle: Content Body */}
-      <div className="flex-1 flex flex-col justify-between p-6 sm:p-7 text-left">
+      <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 text-left">
         <div>
-          <h3 className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-xl sm:text-2xl font-bold text-slate-900 tracking-tight transition-colors duration-300 group-hover:text-[#45a02e]">
+          <h3 className="font-[family-name:var(--font-inter),sans-serif] text-lg sm:text-[21px] font-bold text-[#0f172a] tracking-[-0.02em] leading-snug transition-colors duration-200 group-hover:text-[#45a02e]">
             {item.title}
           </h3>
-          <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-5">
+          <p className="mt-2.5 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed line-clamp-5">
             {isEn ? item.descriptionEn : item.description}
           </p>
         </div>
 
         {/* Bottom: Footer Meta & CTA Link */}
-        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-          {/* Platform Icons ONLY */}
+        <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+          {/* Platform Icons */}
           <div className="flex items-center gap-2">
             {item.platforms.includes("android") && (
               <span title="Android App" className="text-[#22c55e]">
@@ -85,19 +85,19 @@ export function SolutionCard({ item, isEn, priority = false }: SolutionCardProps
               </span>
             )}
             {item.platforms.includes("ios") && (
-              <span title="iOS App" className="text-slate-600">
+              <span title="iOS App" className="text-slate-700">
                 <AppleIcon className="size-4" />
               </span>
             )}
           </div>
 
-          {/* Action Link: Lihat Situs -> (disembunyikan bila situs belum ada) */}
+          {/* Action Link: Lihat Situs -> */}
           {item.href ? (
             <Link
               href={item.href}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
-              className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#45a02e] hover:text-[#388e22] transition-colors"
+              className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#45a02e] hover:text-[#14532d] transition-colors"
             >
               <span>{isEn ? "Visit Site" : "Lihat Situs"}</span>
               <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />

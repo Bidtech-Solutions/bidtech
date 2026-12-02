@@ -117,19 +117,19 @@ export function SiteHeader() {
     router.push(`${targetPath}${hash}`);
   };
 
-  // Main navigation links matching the reference image layout
+  // Main navigation links matching FigCraft V2 dedicated pages
   const navLinks = [
-    { label: lang === "en" ? "Home" : "Beranda", href: "#hero" },
-    { label: lang === "en" ? "Services" : "Layanan", href: "#services" },
-    { label: lang === "en" ? "Solutions" : "Solusi", href: "#featured-solutions" },
-    { label: lang === "en" ? "Contact" : "Kontak", href: "#contact" },
+    { label: lang === "en" ? "Home" : "Beranda", href: `/${lang}` },
+    { label: lang === "en" ? "Services" : "Layanan", href: `/${lang}/layanan` },
+    { label: lang === "en" ? "Solutions" : "Solusi", href: `/${lang}/solusi` },
+    { label: lang === "en" ? "Contact" : "Kontak", href: `/${lang}/kontak` },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition-all">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b-2 border-[#0f172a]/10 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-all">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-3.5 md:px-8">
         {/* 1. Left: BIDTECH Brand Logo */}
-        <SmartNavLink className="flex items-center shrink-0" href="#hero">
+        <SmartNavLink className="flex items-center shrink-0" href={`/${lang}`}>
           <Image
             src={logoAssets.main.src}
             alt={logoAssets.main.alt}
@@ -148,10 +148,10 @@ export function SiteHeader() {
               <SmartNavLink
                 key={item.label}
                 href={item.href}
-                className={`transition-colors duration-200 cursor-pointer ${
+                className={`relative py-1 transition-colors duration-200 cursor-pointer ${
                   active
-                    ? "font-bold text-[#45a02e]"
-                    : "font-medium text-slate-600 hover:text-[#45a02e]"
+                    ? "font-bold text-[#45a02e] after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:w-full after:rounded-full after:bg-[#49ad00]"
+                    : "font-semibold text-slate-700 hover:text-[#45a02e]"
                 }`}
               >
                 {item.label}
@@ -204,25 +204,25 @@ export function SiteHeader() {
             )}
           </div>
 
-          {/* Vibrant Green Pill CTA Button: Mulai Sekarang / Get Started */}
+          {/* Neo-Brutalist Clean Green Pill CTA Button: Mulai Sekarang / Get Started */}
           <SmartNavLink
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-full bg-[#45a02e] hover:bg-[#388e22] text-white px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold shadow-[0_4px_16px_rgba(69,160,46,0.25)] hover:shadow-[0_6px_20px_rgba(69,160,46,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap cursor-pointer"
+            href={`/${lang}/kontak`}
+            className="neo-btn inline-flex items-center justify-center rounded-full bg-[#49ad00] hover:bg-[#3f9800] text-white px-5 sm:px-6 py-2 text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer"
           >
             {lang === "en" ? "Get Started" : "Mulai Sekarang"}
           </SmartNavLink>
 
-          {/* Mobile Hamburger Toggle Button: 3 garis yang berubah halus menjadi X */}
+          {/* Mobile Hamburger Toggle Button: Clean Neo-Brutalism */}
           <button
             ref={mobileToggleRef}
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-            className={`relative flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 md:hidden cursor-pointer ${
+            className={`relative flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0f172a] shadow-[2px_3px_0_#0f172a] transition-all duration-200 active:translate-y-0.5 md:hidden cursor-pointer ${
               mobileOpen
-                ? "border-[#45a02e]/40 bg-[#f0f9ea] text-[#45a02e]"
-                : "border-slate-200 text-slate-800 hover:bg-slate-50"
+                ? "bg-[#a3e635] text-[#0f172a]"
+                : "bg-white text-[#0f172a] hover:bg-[#f2fbef]"
             }`}
             onClick={() => setMobileOpen((value) => !value)}
           >
@@ -247,8 +247,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Menu: kartu melayang di bawah tombol (fade + zoom dari pojok kanan atas).
-          Posisi absolute, jadi isi halaman tidak ikut bergeser. */}
+      {/* Mobile Menu: kartu melayang Clean Neo-Brutalism di bawah tombol hamburger */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -259,10 +258,10 @@ export function SiteHeader() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4, transition: { duration: 0.15, ease: "easeIn" } }}
             transition={{ duration: 0.28, ease: MENU_EASE }}
-            className="absolute right-4 top-full z-50 mt-2 w-[min(18rem,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_16px_40px_rgba(15,23,42,0.14)] md:hidden"
+            className="absolute right-4 top-full z-50 mt-2.5 w-[min(18.5rem,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-[20px] border-2 border-[#0f172a] bg-white shadow-[5px_6px_0_#0f172a] md:hidden"
           >
             <motion.div
-              className="p-2.5"
+              className="p-3"
               initial="closed"
               animate="open"
               exit="closed"
@@ -271,7 +270,7 @@ export function SiteHeader() {
                 closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
               }}
             >
-              <nav className="grid gap-1">
+              <nav className="grid gap-1.5">
                 {navLinks.map((item) => {
                   const active = isNavItemActive(item.href, pathname, activeSection);
                   return (
@@ -279,10 +278,10 @@ export function SiteHeader() {
                       <SmartNavLink
                         href={item.href}
                         onNavigate={() => setMobileOpen(false)}
-                        className={`block rounded-xl px-3.5 py-2.5 text-sm transition ${
+                        className={`block rounded-[12px] border-[1.5px] px-3.5 py-2.5 text-sm transition ${
                           active
-                            ? "bg-[#f0f9ea] text-[#45a02e] font-bold"
-                            : "font-medium text-slate-600 hover:bg-slate-50 hover:text-[#45a02e]"
+                            ? "border-[#0f172a] bg-[#a3e635] text-[#0f172a] font-bold shadow-[2px_2px_0_#0f172a]"
+                            : "border-transparent font-semibold text-[#0f172a] hover:border-[#0f172a]/20 hover:bg-[#f2fbef]"
                         }`}
                       >
                         {item.label}
@@ -295,10 +294,10 @@ export function SiteHeader() {
               {/* Mobile Language Switcher */}
               <motion.div
                 variants={MENU_ITEM_VARIANTS}
-                className="mx-1 mt-2 flex items-center justify-between border-t border-slate-100 px-2.5 pt-3 pb-1.5"
+                className="mx-1 mt-3 flex items-center justify-between border-t-[1.5px] border-[#0f172a]/15 px-2 pt-3 pb-1"
               >
-                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                  <Globe className="size-3.5" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#475569]">
+                  <Globe className="size-3.5 text-[#0f172a]" />
                   <span>{lang === "en" ? "Language:" : "Bahasa:"}</span>
                 </div>
                 <div className="flex gap-1.5">
@@ -307,10 +306,10 @@ export function SiteHeader() {
                       key={code}
                       type="button"
                       onClick={() => handleLanguageChange(code)}
-                      className={`rounded-full border px-3 py-1 text-xs font-bold uppercase transition ${
+                      className={`rounded-full border-[1.5px] px-3 py-1 text-xs font-extrabold uppercase transition cursor-pointer ${
                         lang === code
-                          ? "border-[#45a02e] bg-[#f0f9ea] text-[#45a02e] shadow-sm"
-                          : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                          ? "border-[#0f172a] bg-[#a3e635] text-[#0f172a] shadow-[2px_2px_0_#0f172a]"
+                          : "border-[#0f172a]/25 bg-white text-[#0f172a] hover:bg-[#f2fbef]"
                       }`}
                     >
                       {code}

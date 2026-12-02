@@ -63,6 +63,14 @@ export function isNavItemActive(href: string, pathname: string | null, activeSec
   const cleanPath = pathname.replace(/\/+$/, "");
   const cleanHref = href.replace(/\/+$/, "");
 
+  if (cleanHref === "/id" || cleanHref === "/en" || cleanHref === "") {
+    return isHomePath(pathname);
+  }
+
+  if (cleanHref.endsWith("/layanan")) {
+    return /\/layanan(\/|$)/.test(cleanPath);
+  }
+
   return (
     cleanPath === cleanHref ||
     cleanPath === `/id${cleanHref}` ||

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/animations/reveal";
 import { SplitText } from "@/components/react-bits";
 import { FEATURED_SOLUTIONS_DATA } from "@/lib/data/featured-solutions";
@@ -17,6 +18,8 @@ import {
 const FOUNDING_YEAR = 2021;
 const CURRENT_YEAR = 2026;
 const EXPERIENCE_YEARS = CURRENT_YEAR - FOUNDING_YEAR;
+const BENTO_EASE = [0.22, 1, 0.36, 1] as const;
+const BENTO_VIEWPORT = { once: true, amount: 0.18 } as const;
 
 interface AnimatedNumberProps {
   from?: number;
@@ -67,6 +70,7 @@ function AnimatedNumber({
 export function HeroBrandStrip() {
   const { lang } = useLanguage();
   const isEn = lang === "en";
+  const reduceMotion = useReducedMotion();
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -209,8 +213,14 @@ export function HeroBrandStrip() {
 
         {/* ROW 1: Asymmetric 12-Col Bento (col-span-5 + col-span-7) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          {/* CARD 1: Primary Brand Green Gradient Card */}
-          <Reveal delay={0} y={16} className="lg:col-span-5 h-full">
+          {/* CARD 1: Primary Brand Green Gradient Card — Slide from Left */}
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -56, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={BENTO_VIEWPORT}
+            transition={{ duration: 0.7, delay: 0.05, ease: BENTO_EASE }}
+            className="lg:col-span-5 h-full"
+          >
             <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-br from-[#49ad00] via-[#3a9216] to-[#1d5e19] p-6 sm:p-7 text-white shadow-[0_14px_36px_rgba(46,133,27,0.26)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(46,133,27,0.32)]">
               {/* Subtle inner geometric arc */}
               <svg
@@ -271,10 +281,16 @@ export function HeroBrandStrip() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </motion.div>
 
-          {/* CARD 2: White Elevated Card + 3 Soft Metric Sub-Cards */}
-          <Reveal delay={80} y={16} className="lg:col-span-7 h-full">
+          {/* CARD 2: White Elevated Card + 3 Soft Metric Sub-Cards — Slide from Right */}
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 56, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={BENTO_VIEWPORT}
+            transition={{ duration: 0.7, delay: 0.15, ease: BENTO_EASE }}
+            className="lg:col-span-7 h-full"
+          >
             <div className="group flex h-full flex-col justify-between rounded-[22px] border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_8px_32px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#49ad00]/40 hover:shadow-[0_12px_36px_rgba(69,160,46,0.09)]">
               <div>
                 <BentoSolutionsIcon className="size-12 transition-transform duration-300 group-hover:scale-105" />
@@ -292,9 +308,17 @@ export function HeroBrandStrip() {
               </div>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {subMetrics.map((metric) => (
-                  <div
+                {subMetrics.map((metric, index) => (
+                  <motion.div
                     key={metric.id}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={BENTO_VIEWPORT}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.3 + index * 0.08,
+                      ease: BENTO_EASE,
+                    }}
                     className="rounded-2xl border border-[#49ad00]/12 bg-[#f5faf3] p-4"
                   >
                     <p className="font-[family-name:var(--font-plus-jakarta),sans-serif] text-base sm:text-lg font-extrabold tracking-[-0.02em] text-[#388e22]">
@@ -308,17 +332,23 @@ export function HeroBrandStrip() {
                     <p className="mt-1 text-xs text-slate-500 leading-snug">
                       {metric.caption}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
-          </Reveal>
+          </motion.div>
         </div>
 
-        {/* ROW 2: Balanced 2-Column Clean White Cards (Custom Icons, No Bottom Meta Badges) */}
+        {/* ROW 2: Balanced 2-Column Clean White Cards — Slide from Left & Right */}
         <div className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-          {/* CARD 3: Bottom Left */}
-          <Reveal delay={130} y={16} className="h-full">
+          {/* CARD 3: Bottom Left — Slide from Left */}
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -56, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={BENTO_VIEWPORT}
+            transition={{ duration: 0.68, delay: 0.22, ease: BENTO_EASE }}
+            className="h-full"
+          >
             <div className="group flex h-full items-start gap-4 rounded-[22px] border border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#49ad00]/40 hover:shadow-[0_12px_32px_rgba(69,160,46,0.08)]">
               <BentoInHouseIcon className="size-12 shrink-0 transition-transform duration-300 group-hover:scale-105" />
               <div>
@@ -334,10 +364,16 @@ export function HeroBrandStrip() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </motion.div>
 
-          {/* CARD 4: Bottom Right */}
-          <Reveal delay={180} y={16} className="h-full">
+          {/* CARD 4: Bottom Right — Slide from Right */}
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 56, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={BENTO_VIEWPORT}
+            transition={{ duration: 0.68, delay: 0.32, ease: BENTO_EASE }}
+            className="h-full"
+          >
             <div className="group flex h-full items-start gap-4 rounded-[22px] border border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#49ad00]/40 hover:shadow-[0_12px_32px_rgba(69,160,46,0.08)]">
               <BentoScalableIcon className="size-12 shrink-0 transition-transform duration-300 group-hover:scale-105" />
               <div>
@@ -353,7 +389,7 @@ export function HeroBrandStrip() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </motion.div>
         </div>
       </div>
     </div>

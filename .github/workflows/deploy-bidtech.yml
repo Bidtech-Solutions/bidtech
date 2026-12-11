@@ -129,7 +129,7 @@ jobs:
         run: docker compose up -d --wait mysql
 
       - name: Run migrations
-        run: docker compose run --rm app php artisan migrate --force --seed
+        run: docker compose run --rm app sh -ec 'php docker/wait-for-database.php && php artisan migrate --force --seed'
 
       - name: Start app & frontend
         run: docker compose up -d --wait app frontend
@@ -322,7 +322,7 @@ jobs:
 
             echo "3.) Up stack & migrate"
             docker compose -f compose.yml -f compose.prod.yml up -d --wait mysql
-            docker compose -f compose.yml -f compose.prod.yml run --rm app php artisan migrate --force --seed
+            docker compose -f compose.yml -f compose.prod.yml run --rm app sh -ec 'php docker/wait-for-database.php && php artisan migrate --force --seed'
             docker compose -f compose.yml -f compose.prod.yml up -d --wait app frontend
 
             echo "==> Status"

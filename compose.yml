@@ -38,7 +38,12 @@ services:
     volumes:
       - dashboard_mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD}"]
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_ROOT_PASSWORD}" mysql --protocol=TCP
+          --host=127.0.0.1 --port=3306 --user=root --execute="SELECT 1" >/dev/null
+      start_period: 30s
       interval: 10s
       timeout: 5s
       retries: 5

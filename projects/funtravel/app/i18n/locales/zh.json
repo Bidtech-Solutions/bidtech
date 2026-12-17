@@ -214,6 +214,13 @@
     "bookingSubtitle": "即时预订，直接发送给 WhatsApp 客服"
   },
   "vehicle": {
+    "gallery": {
+      "interior": "{model} 仪表台",
+      "seats": "{model} 乘客座椅",
+      "side": "{model} 侧视图",
+      "meter": "{model} 仪表盘",
+      "illustration": "AI 示意图。实际租赁车辆的细节可能不同。"
+    },
     "answer": "巴淡岛 {name} 租赁每天 {price} 起（{scheme}）。",
     "specs": "主要规格",
     "capacity": "载客量",

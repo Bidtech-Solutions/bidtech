@@ -214,6 +214,13 @@
     "bookingSubtitle": "Instant reservation sent straight to our WhatsApp admin"
   },
   "vehicle": {
+    "gallery": {
+      "interior": "{model} dashboard",
+      "seats": "{model} passenger seats",
+      "side": "{model} side view",
+      "meter": "{model} instrument panel",
+      "illustration": "AI illustration. The rental vehicle may differ."
+    },
     "answer": "{name} rental in Batam starts from {price} per day ({scheme}).",
     "specs": "Key specifications",
     "capacity": "Capacity",

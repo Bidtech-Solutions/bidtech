@@ -214,6 +214,13 @@
     "bookingSubtitle": "Tempahan segera terus ke admin WhatsApp kami"
   },
   "vehicle": {
+    "gallery": {
+      "interior": "Papan pemuka {model}",
+      "seats": "Tempat duduk penumpang {model}",
+      "side": "Pandangan sisi {model}",
+      "meter": "Panel meter {model}",
+      "illustration": "Ilustrasi AI. Butiran kenderaan sewa mungkin berbeza."
+    },
     "answer": "Sewa {name} di Batam bermula dari {price} sehari ({scheme}).",
     "specs": "Spesifikasi utama",
     "capacity": "Kapasiti",

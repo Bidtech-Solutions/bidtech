@@ -42,6 +42,12 @@ const { loc, locArray, chipLoc, img, fmt, fmtDate, waUrl, vehPrice, fxNote, sche
 const photos = v.images.filter((f) => img(f));
 const absUrl = (u?: string) => (u?.startsWith('/') ? siteUrl + u : u);
 const name = `${v.brand} ${v.model}`;
+const galleryModel = 'galleryModel' in v ? v.galleryModel ?? name : name;
+const photoPart = (file?: string) => file?.match(/-(interior|seats|side|meter)\.webp$/)?.[1];
+const photoLabel = (file?: string) => {
+  const part = photoPart(file);
+  return part ? t(`vehicle.gallery.${part}`, { model: galleryModel }) : name;
+};
 const isCar = v.type === 'car';
 const url = computed(() => `${siteUrl}${localePath(`/vehicles/${v.slug}`)}`);
 // Kendaraan lainnya: tipe yang sama didahulukan
@@ -275,23 +281,27 @@ const detailTabs = computed(() => [
           <!-- 1. Galeri: foto utama + baris thumbnail di bawahnya -->
           <div id="galeri" class="anim-card scroll-mt-24 space-y-3">
             <div class="relative overflow-hidden rounded-3xl bg-slate-200 aspect-[16/10] shadow-lg dark:bg-slate-800">
-              <img v-if="photos[active]" :src="img(photos[active])" :alt="name" fetchpriority="high" class="h-full w-full object-cover" />
+              <img v-if="photos[active]" :src="img(photos[active])" :alt="photoLabel(photos[active])" fetchpriority="high" class="h-full w-full object-cover" />
             </div>
-            <div v-if="photos.length > 1" class="grid grid-cols-4 gap-3">
+            <div v-if="photos.length > 1" class="grid grid-cols-3 gap-3">
               <button
-                v-for="(f, i) in photos.slice(0, 4)"
+                v-for="(f, i) in photos"
                 :key="f"
                 type="button"
-                :aria-label="`${name} — foto ${i + 1}`"
+                :aria-label="photoLabel(f)"
+                :aria-pressed="i === active"
                 :class="[
                   'relative overflow-hidden rounded-2xl bg-slate-200 aspect-[4/3] transition dark:bg-slate-800',
                   i === active ? 'ring-4 ring-[#1E40AF] dark:ring-sky-400' : 'hover:opacity-90',
                 ]"
                 @click="active = i"
               >
-                <img :src="img(f)" :alt="`${name} ${i + 1}`" loading="lazy" class="h-full w-full object-cover" />
+                <img :src="img(f)" alt="" loading="lazy" class="h-full w-full object-cover" />
               </button>
             </div>
+            <p v-if="photoPart(photos[active])" class="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
+              {{ photoLabel(photos[active]) }} · {{ t('vehicle.gallery.illustration') }}
+            </p>
           </div>
 
           <!-- 2. Judul -->

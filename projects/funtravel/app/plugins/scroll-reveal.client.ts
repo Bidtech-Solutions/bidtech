@@ -73,16 +73,14 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   };
 
-  // Dengarkan event navigasi perpindahan halaman di Nuxt
-  nuxtApp.hook('page:finish', () => {
-    nextTick(() => {
-      setTimeout(setup, 60);
+  // Tunggu hidrasi selesai sebelum menambah kelas pada elemen halaman.
+  onNuxtReady(() => {
+    setup();
+
+    nuxtApp.hook('page:finish', () => {
+      nextTick(() => {
+        setTimeout(setup, 60);
+      });
     });
   });
-
-  if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    setup();
-  } else {
-    window.addEventListener('DOMContentLoaded', setup);
-  }
 });

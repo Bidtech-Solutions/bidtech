@@ -214,6 +214,13 @@
     "bookingSubtitle": "Reservasi instan langsung terhubung ke WhatsApp Admin"
   },
   "vehicle": {
+    "gallery": {
+      "interior": "Dasbor {model}",
+      "seats": "Jok penumpang {model}",
+      "side": "Tampak samping {model}",
+      "meter": "Panel instrumen {model}",
+      "illustration": "Ilustrasi AI. Detail unit sewaan dapat berbeda."
+    },
     "answer": "Sewa {name} di Batam mulai dari {price} per hari ({scheme}).",
     "specs": "Spesifikasi utama",
     "capacity": "Kapasitas",

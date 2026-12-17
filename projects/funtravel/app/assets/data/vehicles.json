@@ -87,8 +87,8 @@
       ],
       "images": [
         "/images/vehicles/toyota-veloz.webp",
-        "/images/vehicles/toyota-veloz-interior.webp",
-        "/images/vehicles/toyota-veloz-seats.webp"
+        "/images/vehicles/toyota-veloz-interior.webp?v=ba53fee",
+        "/images/vehicles/toyota-veloz-seats.webp?v=ba53fee"
       ]
     },
     {
@@ -123,8 +123,8 @@
       ],
       "images": [
         "/images/vehicles/toyota-innova-reborn.webp",
-        "/images/vehicles/toyota-innova-reborn-interior.webp",
-        "/images/vehicles/toyota-innova-reborn-seats.webp"
+        "/images/vehicles/toyota-innova-reborn-interior.webp?v=ba53fee",
+        "/images/vehicles/toyota-innova-reborn-seats.webp?v=ba53fee"
       ]
     },
     {
@@ -158,8 +158,8 @@
       ],
       "images": [
         "/images/vehicles/toyota-innova-zenix.webp",
-        "/images/vehicles/toyota-innova-zenix-interior.webp",
-        "/images/vehicles/toyota-innova-zenix-seats.webp"
+        "/images/vehicles/toyota-innova-zenix-interior.webp?v=ba53fee",
+        "/images/vehicles/toyota-innova-zenix-seats.webp?v=ba53fee"
       ]
     },
     {
@@ -193,8 +193,8 @@
       ],
       "images": [
         "/images/vehicles/toyota-hiace.webp",
-        "/images/vehicles/toyota-hiace-interior.webp",
-        "/images/vehicles/toyota-hiace-seats.webp"
+        "/images/vehicles/toyota-hiace-interior.webp?v=ba53fee",
+        "/images/vehicles/toyota-hiace-seats.webp?v=ba53fee"
       ]
     },
     {
@@ -229,8 +229,8 @@
       ],
       "images": [
         "/images/vehicles/toyota-fortuner.webp",
-        "/images/vehicles/toyota-fortuner-interior.webp",
-        "/images/vehicles/toyota-fortuner-seats.webp"
+        "/images/vehicles/toyota-fortuner-interior.webp?v=ba53fee",
+        "/images/vehicles/toyota-fortuner-seats.webp?v=ba53fee"
       ]
     },
     {
@@ -264,8 +264,8 @@
       ],
       "images": [
         "/images/vehicles/toyota-alphard.webp",
-        "/images/vehicles/toyota-alphard-interior.webp",
-        "/images/vehicles/toyota-alphard-seats.webp"
+        "/images/vehicles/toyota-alphard-interior.webp?v=ba53fee",
+        "/images/vehicles/toyota-alphard-seats.webp?v=ba53fee"
       ]
     },
     {
@@ -299,8 +299,8 @@
       ],
       "images": [
         "/images/vehicles/honda-scoopy.webp",
-        "/images/vehicles/honda-scoopy-side.webp",
-        "/images/vehicles/honda-scoopy-meter.webp"
+        "/images/vehicles/honda-scoopy-side.webp?v=ba53fee",
+        "/images/vehicles/honda-scoopy-meter.webp?v=ba53fee"
       ]
     },
     {
@@ -334,8 +334,8 @@
       ],
       "images": [
         "/images/vehicles/honda-beat.webp",
-        "/images/vehicles/honda-beat-side.webp",
-        "/images/vehicles/honda-beat-meter.webp"
+        "/images/vehicles/honda-beat-side.webp?v=ba53fee",
+        "/images/vehicles/honda-beat-meter.webp?v=ba53fee"
       ]
     },
     {
@@ -369,8 +369,8 @@
       ],
       "images": [
         "/images/vehicles/honda-vario-160.webp",
-        "/images/vehicles/honda-vario-side.webp",
-        "/images/vehicles/honda-vario-meter.webp"
+        "/images/vehicles/honda-vario-side.webp?v=ba53fee",
+        "/images/vehicles/honda-vario-meter.webp?v=ba53fee"
       ]
     },
     {
@@ -404,8 +404,8 @@
       ],
       "images": [
         "/images/vehicles/yamaha-nmax.webp",
-        "/images/vehicles/yamaha-nmax-side.webp",
-        "/images/vehicles/yamaha-nmax-meter.webp"
+        "/images/vehicles/yamaha-nmax-side.webp?v=ba53fee",
+        "/images/vehicles/yamaha-nmax-meter.webp?v=ba53fee"
       ]
     }
   ]

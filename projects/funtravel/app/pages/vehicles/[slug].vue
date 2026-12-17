@@ -43,7 +43,7 @@ const photos = v.images.filter((f) => img(f));
 const absUrl = (u?: string) => (u?.startsWith('/') ? siteUrl + u : u);
 const name = `${v.brand} ${v.model}`;
 const galleryModel = 'galleryModel' in v ? v.galleryModel ?? name : name;
-const photoPart = (file?: string) => file?.match(/-(interior|seats|side|meter)\.webp$/)?.[1];
+const photoPart = (file?: string) => file?.match(/-(interior|seats|side|meter)\.webp(?:\?|$)/)?.[1];
 const photoLabel = (file?: string) => {
   const part = photoPart(file);
   return part ? t(`vehicle.gallery.${part}`, { model: galleryModel }) : name;
